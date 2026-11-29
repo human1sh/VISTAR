@@ -1,0 +1,194 @@
+{
+  "summary": {
+    "num_images": 37,
+    "num_active_classes": 1,
+    "num_total_classes": 1,
+    "conf_threshold_f1": 0.25,
+    "mean_matched_iou": 0.7397,
+    "mAP50": 0.3834,
+    "mAP50_95": 0.1569,
+    "micro_precision": 0.4706,
+    "micro_recall": 0.3636,
+    "micro_f1": 0.4103,
+    "macro_f1": 0.4103,
+    "scene_micro_f1": 0.7692,
+    "scene_macro_f1": 0.7692,
+    "total_tp": 16,
+    "total_fp": 18,
+    "total_fn": 28
+  },
+  "per_class": {
+    "pond": {
+      "class_id": 0,
+      "n_gt": 44,
+      "n_pred_at_conf": 34,
+      "tp": 16,
+      "fp": 18,
+      "fn": 28,
+      "precision": 0.4706,
+      "recall": 0.3636,
+      "f1": 0.4103,
+      "ap50": 0.3834,
+      "ap50_95": 0.1569,
+      "mean_matched_iou": 0.7397
+    }
+  },
+  "val_calibrated": {
+    "optimal_conf_threshold": 0.075,
+    "val_sweep": [
+      {
+        "conf": 0.05,
+        "micro_precision": 0.3482,
+        "micro_recall": 0.7647,
+        "micro_f1": 0.4785,
+        "macro_f1": 0.4785
+      },
+      {
+        "conf": 0.075,
+        "micro_precision": 0.3838,
+        "micro_recall": 0.7451,
+        "micro_f1": 0.5067,
+        "macro_f1": 0.5067
+      },
+      {
+        "conf": 0.1,
+        "micro_precision": 0.3721,
+        "micro_recall": 0.6275,
+        "micro_f1": 0.4672,
+        "macro_f1": 0.4672
+      },
+      {
+        "conf": 0.125,
+        "micro_precision": 0.3816,
+        "micro_recall": 0.5686,
+        "micro_f1": 0.4567,
+        "macro_f1": 0.4567
+      },
+      {
+        "conf": 0.15,
+        "micro_precision": 0.4143,
+        "micro_recall": 0.5686,
+        "micro_f1": 0.4793,
+        "macro_f1": 0.4793
+      },
+      {
+        "conf": 0.175,
+        "micro_precision": 0.431,
+        "micro_recall": 0.4902,
+        "micro_f1": 0.4587,
+        "macro_f1": 0.4587
+      },
+      {
+        "conf": 0.2,
+        "micro_precision": 0.44,
+        "micro_recall": 0.4314,
+        "micro_f1": 0.4356,
+        "macro_f1": 0.4356
+      },
+      {
+        "conf": 0.225,
+        "micro_precision": 0.4545,
+        "micro_recall": 0.3922,
+        "micro_f1": 0.4211,
+        "macro_f1": 0.4211
+      },
+      {
+        "conf": 0.25,
+        "micro_precision": 0.4595,
+        "micro_recall": 0.3333,
+        "micro_f1": 0.3864,
+        "macro_f1": 0.3864
+      },
+      {
+        "conf": 0.275,
+        "micro_precision": 0.4667,
+        "micro_recall": 0.2745,
+        "micro_f1": 0.3457,
+        "macro_f1": 0.3457
+      },
+      {
+        "conf": 0.3,
+        "micro_precision": 0.5385,
+        "micro_recall": 0.2745,
+        "micro_f1": 0.3636,
+        "macro_f1": 0.3636
+      },
+      {
+        "conf": 0.325,
+        "micro_precision": 0.5217,
+        "micro_recall": 0.2353,
+        "micro_f1": 0.3243,
+        "macro_f1": 0.3243
+      },
+      {
+        "conf": 0.35,
+        "micro_precision": 0.55,
+        "micro_recall": 0.2157,
+        "micro_f1": 0.3099,
+        "macro_f1": 0.3099
+      },
+      {
+        "conf": 0.375,
+        "micro_precision": 0.5789,
+        "micro_recall": 0.2157,
+        "micro_f1": 0.3143,
+        "macro_f1": 0.3143
+      },
+      {
+        "conf": 0.4,
+        "micro_precision": 0.5333,
+        "micro_recall": 0.1569,
+        "micro_f1": 0.2424,
+        "macro_f1": 0.2424
+      },
+      {
+        "conf": 0.425,
+        "micro_precision": 0.5,
+        "micro_recall": 0.1373,
+        "micro_f1": 0.2154,
+        "macro_f1": 0.2154
+      },
+      {
+        "conf": 0.45,
+        "micro_precision": 0.5833,
+        "micro_recall": 0.1373,
+        "micro_f1": 0.2222,
+        "macro_f1": 0.2222
+      }
+    ],
+    "test_summary_at_opt_conf": {
+      "num_images": 37,
+      "num_active_classes": 1,
+      "num_total_classes": 1,
+      "conf_threshold_f1": 0.075,
+      "mean_matched_iou": 0.693,
+      "mAP50": 0.3834,
+      "mAP50_95": 0.1569,
+      "micro_precision": 0.375,
+      "micro_recall": 0.6818,
+      "micro_f1": 0.4839,
+      "macro_f1": 0.4839,
+      "scene_micro_f1": 0.9394,
+      "scene_macro_f1": 0.9394,
+      "total_tp": 30,
+      "total_fp": 50,
+      "total_fn": 14
+    },
+    "test_per_class_at_opt_conf": {
+      "pond": {
+        "class_id": 0,
+        "n_gt": 44,
+        "n_pred_at_conf": 80,
+        "tp": 30,
+        "fp": 50,
+        "fn": 14,
+        "precision": 0.375,
+        "recall": 0.6818,
+        "f1": 0.4839,
+        "ap50": 0.3834,
+        "ap50_95": 0.1569,
+        "mean_matched_iou": 0.693
+      }
+    }
+  }
+}

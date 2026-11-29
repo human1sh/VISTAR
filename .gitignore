@@ -1,0 +1,53 @@
+# Raw and processed satellite imagery, archives, and geospatial caches
+/data/
+*.pdf
+*.zip
+*.tar.gz
+*.tif
+*.tiff
+*.npz
+*.shp
+*.dbf
+*.shx
+*.prj
+
+# Trained weights and large binary artifacts
+*.pt
+*.pth
+*.onnx
+*.bin
+runs/
+outputs/models/
+outputs/predictions/
+outputs/runs/
+weights/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Python & tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.ipynb_checkpoints/
+
+# Editor & OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log

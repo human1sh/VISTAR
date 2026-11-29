@@ -1,0 +1,36 @@
+{
+  "summary": {
+    "num_images": 37,
+    "num_active_classes": 1,
+    "num_total_classes": 1,
+    "conf_threshold_f1": 0.25,
+    "mean_matched_iou": 0.7596,
+    "mAP50": 0.236,
+    "mAP50_95": 0.1137,
+    "micro_precision": 0.1078,
+    "micro_recall": 0.5682,
+    "micro_f1": 0.1812,
+    "macro_f1": 0.1812,
+    "scene_micro_f1": 0.9254,
+    "scene_macro_f1": 0.9254,
+    "total_tp": 25,
+    "total_fp": 207,
+    "total_fn": 19
+  },
+  "per_class": {
+    "pond": {
+      "class_id": 0,
+      "n_gt": 44,
+      "n_pred_at_conf": 232,
+      "tp": 25,
+      "fp": 207,
+      "fn": 19,
+      "precision": 0.1078,
+      "recall": 0.5682,
+      "f1": 0.1812,
+      "ap50": 0.236,
+      "ap50_95": 0.1137,
+      "mean_matched_iou": 0.7596
+    }
+  }
+}

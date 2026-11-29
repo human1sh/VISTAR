@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use VISTAR in your research or watershed auditing workflows, please cite it as below."
+type: software
+title: "VISTAR: Vision-based Irrigation & Surface Water Target Analysis in Remote Sensing"
+authors:
+  - family-names: Bhisikar
+    given-names: Himanshu Abhay
+    orcid: "https://orcid.org/0000-0001-9477-1057"
+repository-code: "https://github.com/human1sh/VISTAR"
+license: MIT
+version: "1.0.0"
+keywords:
+  - Earth Observation
+  - ISRO Cartosat-3
+  - Remote Sensing
+  - Rural Water Asset Auditing
+  - Object Detection
+  - ONNX Runtime

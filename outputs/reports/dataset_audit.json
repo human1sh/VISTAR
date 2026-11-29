@@ -1,0 +1,74 @@
+{
+  "satellite": "CARTOSAT-3",
+  "sensor": "MX",
+  "date_of_pass": "30-Oct-2020",
+  "scene_center_lat": 18.08176605,
+  "scene_center_lon": 83.36514763,
+  "sun_elevation_deg": 47.3259,
+  "sun_azimuth_deg": 136.63418,
+  "crs": "EPSG:32644",
+  "dimensions_px": {
+    "height": 18767,
+    "width": 18340
+  },
+  "gsd_m": {
+    "x": 1.1,
+    "y": 1.1
+  },
+  "utm_bounds": {
+    "left": 740232.6284765268,
+    "bottom": 1990520.5934892097,
+    "right": 760406.6284765268,
+    "top": 2011164.2934892096
+  },
+  "bands": {
+    "BAND1_Blue": {
+      "dtype": "uint16",
+      "nodata": 0.0,
+      "valid_fraction": 0.7427,
+      "min": 20,
+      "p2": 212.0,
+      "p50": 229.0,
+      "p98": 279.0,
+      "max": 626
+    },
+    "BAND2_Green": {
+      "dtype": "uint16",
+      "nodata": 0.0,
+      "valid_fraction": 0.7427,
+      "min": 17,
+      "p2": 270.0,
+      "p50": 313.0,
+      "p98": 426.0,
+      "max": 1063
+    },
+    "BAND3_Red": {
+      "dtype": "uint16",
+      "nodata": 0.0,
+      "valid_fraction": 0.7427,
+      "min": 3,
+      "p2": 128.0,
+      "p50": 161.0,
+      "p98": 300.0,
+      "max": 863
+    },
+    "BAND4_NIR": {
+      "dtype": "uint16",
+      "nodata": 0.0,
+      "valid_fraction": 0.7427,
+      "min": 34,
+      "p2": 119.0,
+      "p50": 248.0,
+      "p98": 345.0,
+      "max": 565
+    }
+  },
+  "label_source": "OpenStreetMap vector geometries projected to EPSG:32644 (raw ISRO Cartosat-3 MX GeoTIFFs are unlabeled)",
+  "osm_total_elements": 722,
+  "osm_valid_mapped_in_swath": 298,
+  "canonical_class_counts": {
+    "pond": 298
+  },
+  "absent_classes_in_scene": [],
+  "ultra_rare_classes_lt_10": []
+}

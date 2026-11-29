@@ -1,0 +1,83 @@
+project:
+  name: VISTAR
+  seed: 42
+
+paths:
+  raw_scene_dir: data/raw/C3-MX
+  osm_cache: data/raw/osm_vizianagaram.json
+  processed_dir: data/processed
+  yolo_dataset_dir: data/processed/yolo_dataset
+  outputs_dir: outputs
+  figures_dir: outputs/figures
+  reports_dir: outputs/reports
+  models_dir: outputs/models
+
+# Single target class: rural ponds and irrigation tanks
+classes:
+  0: pond
+
+tiling:
+  tile_size: 640
+  stride: 640
+  min_valid_fraction: 0.75
+  # Scene-wide 2nd-98th percentile DN bounds [BAND3 (R), BAND2 (G), BAND1 (B)]
+  rgb_percentiles: [2.0, 98.0]
+  min_box_px: 10
+  max_box_fraction: 0.85
+  # Include fraction of hard-negative (empty) valid tiles for false-positive calibration
+  background_tile_ratio: 0.20
+  # Automatic 2D FFT cross-correlation to remove systematic Cartosat-3 RPC offset vs OSM
+  coregister_osm: true
+  coregister_downsample: 4
+  coregister_max_shift_px: 120
+
+splits:
+  # Spatial macro-block grid (rows x cols over the scene) ensuring zero tile overlap
+  block_rows: 5
+  block_cols: 5
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+baseline:
+  ndwi_threshold: 0.26
+  ndvi_water_max: 0.18
+  min_pond_area_px: 600
+  min_pond_solidity: 0.35
+
+water_audit:
+  ndwi_water_threshold: 0.26
+  ndvi_water_max: 0.18
+  active_fill_min: 0.40
+  partial_fill_min: 0.15
+  large_tank_min_ha: 1.0
+  use_polygon_mask: true
+
+training:
+  model_name: yolov8n.pt
+  input_mode: fcc  # 'fcc' (NIR-Red-Green) or 'rgb' (Red-Green-Blue)
+  imgsz: 512
+  epochs: 35
+  batch_size: 8
+  lr0: 0.005
+  patience: 15
+  mosaic: 0.4
+  close_mosaic: 12
+  flipud: 0.5
+  hsv_h: 0.0
+  hsv_s: 0.0
+  hsv_v: 0.15
+  workers: 4
+  device: cpu
+
+evaluation:
+  conf_threshold_pred: 0.05
+  conf_threshold_f1: 0.25
+  iou_nms: 0.30
+
+onnx:
+  opset: 17
+  benchmark_runs: 30
+  warmup_runs: 5
+  enable_int8: true
+  max_int8_map_drop: 0.02

@@ -1,0 +1,56 @@
+{
+  "imgsz": 512,
+  "opset": 17,
+  "pytorch_fp32": {
+    "path": "vistar_yolov8n_best.pt",
+    "size_mb": 6.19,
+    "latency": {
+      "mean_ms": 48.05,
+      "p50_ms": 45.0,
+      "p95_ms": 65.06,
+      "fps": 20.81
+    },
+    "mAP50": 0.3834,
+    "mAP50_95": 0.1569,
+    "micro_f1": 0.4103,
+    "macro_f1": 0.4103
+  },
+  "onnx_fp32": {
+    "path": "vistar_yolov8n_fp32.onnx",
+    "size_mb": 12.1,
+    "latency": {
+      "mean_ms": 53.51,
+      "p50_ms": 50.44,
+      "p95_ms": 62.71,
+      "fps": 18.69,
+      "raw_forward_mean_ms": 49.75,
+      "raw_forward_p95_ms": 58.14,
+      "raw_forward_fps": 20.1
+    },
+    "speedup_vs_pytorch": 0.9,
+    "mAP50": 0.3834,
+    "mAP50_95": 0.1569,
+    "micro_f1": 0.4103,
+    "macro_f1": 0.4103,
+    "map50_drift_vs_pytorch": 0.0
+  },
+  "onnx_int8": {
+    "attempted": true,
+    "kept": false,
+    "reason": "Discarded: mAP@50 dropped by 0.0227 > 0.02",
+    "size_mb": null,
+    "latency": {
+      "mean_ms": 61.56,
+      "p50_ms": 62.04,
+      "p95_ms": 66.66,
+      "fps": 16.24,
+      "raw_forward_mean_ms": 57.62,
+      "raw_forward_p95_ms": 62.95,
+      "raw_forward_fps": 17.35
+    },
+    "mAP50": 0.3607,
+    "micro_f1": 0.4054,
+    "macro_f1": 0.4054,
+    "map50_drift_vs_pytorch": -0.0227
+  }
+}
