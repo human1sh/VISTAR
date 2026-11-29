@@ -24,4 +24,4 @@ jobs:
           pip install numpy scipy pyyaml opencv-python-headless matplotlib rasterio pyproj onnxruntime pytest
 
       - name: Run unit tests
-        run: pytest -q
+        run: python -m pytest -q
