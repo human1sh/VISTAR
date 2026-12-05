@@ -13,6 +13,20 @@
 
 ---
 
+## Research Summary
+
+| | |
+|---|---|
+| **Question** | Can sub-metre Cartosat-3 imagery be used to audit small water assets at scale once geolocation error is removed? |
+| **Approach** | 2D FFT cross-correlation co-registration (fixes a ~56 m RPC offset vs OSM), leak-free spatial splits, YOLOv8n on false-colour tiles with EO-safe augmentation, polygon-exact audit of 281 ponds. |
+| **Baselines & validation** | Zero-training 4-band NDWI/NDVI baseline; off-the-shelf YOLOv8n trained without the fixes; 37 test tiles, 44 ponds. |
+| **Headline result** | AP@50 0.1058 → 0.3834 (3.6×) after diagnosing the 56 m shift and disabling hue/saturation augmentation; 1.62× the classical spectral baseline on AP@50. |
+| **Limitations** | Small test set (44 ponds), so confidence intervals are wide. One district (Vizianagaram) and one acquisition date (30-Oct-2020). The audit's water-level logic relies on spectral indices. |
+| **Open questions** | Multi-date and multi-district validation, confidence intervals, a larger labelled set. |
+| **Reproduce** | See Quickstart below (unit tests run without raw data). |
+
+---
+
 ## Motivation & Conceptual Lineage (`AUTO-GASP` → `VISTAR`)
 
 In semi-arid rural India, public watershed programs (**MGNREGA**, **Mission Amrit Sarovar**) maintain thousands of village ponds and irrigation tanks, yet static land registries do not show which basins actually hold open water after the monsoon versus which are dry, silted, or overgrown.
