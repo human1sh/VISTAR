@@ -157,3 +157,10 @@ python main.py run-all
 # Run self-contained unit tests (no raw satellite data required)
 pytest -q
 ```
+
+## Frozen Pretrained Backbone Baseline (`scripts/eval_pretrained_baseline.py`)
+
+To quantify why domain-specific EO physics beats naive off-the-shelf visual embeddings, we evaluated a **frozen `ResNet50` (`IMAGENET1K_V2`) + balanced linear probe** on the exact same `Cartosat-3` `train`/`test` split (`175` train / `37` test):
+
+- **Tile-level water presence:** `ROC AUC = 0.6187` · `AP = 0.9001` *(class-imbalanced: 32/37 positive)* · `F1 = 0.8889`
+- **CPU latency:** **`253.35 ms / tile`** — and zero sub-pixel geolocation correction (unlike VISTAR's `56 m` FFT fix lifting box-level `AP@50` from `0.106 → 0.383`).

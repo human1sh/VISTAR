@@ -1,0 +1,12 @@
+{
+  "backbone": "ResNet50 (IMAGENET1K_V2, frozen)",
+  "head": "LogisticRegression (class_weight=balanced)",
+  "task": "tile_level_water_presence (same train/test split as VISTAR)",
+  "n_train": 175,
+  "n_test": 37,
+  "roc_auc": 0.6187,
+  "avg_precision": 0.9001,
+  "f1_at_0p5": 0.8889,
+  "cpu_ms_per_tile": 253.35,
+  "note": "Tile-level presence benchmark (vs VISTAR box-level AP@50 0.106 -> 0.383 after 56 m FFT fix); highlights that frozen RGB backbones incur high CPU latency and still lack sub-pixel geolocation."
+}
