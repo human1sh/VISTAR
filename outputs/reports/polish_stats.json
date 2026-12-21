@@ -1,0 +1,89 @@
+{
+  "n_test_tiles": 37,
+  "n_test_gt_ponds": 44,
+  "ap50": 0.3834,
+  "ap50_ci95_tile_bootstrap": [
+    0.2588,
+    0.5497
+  ],
+  "detection_by_conf": {
+    "default_0p25": {
+      "conf": 0.25,
+      "tp": 16,
+      "fp": 18,
+      "fn": 28,
+      "precision": 0.4706,
+      "precision_ci95": [
+        0.2973,
+        0.6562
+      ],
+      "recall": 0.3636,
+      "recall_ci95": [
+        0.2093,
+        0.5111
+      ],
+      "f1": 0.4103,
+      "f1_ci95": [
+        0.254,
+        0.5385
+      ],
+      "fp_spectral_water_ge25pct": 14,
+      "fp_spectral_water_ge25pct_or_400px": 16,
+      "unmapped_fp_share_ge25pct": 0.7778,
+      "adj_precision_counting_unmapped_ge25pct": 0.8824
+    },
+    "valcal_0p075": {
+      "conf": 0.075,
+      "tp": 30,
+      "fp": 50,
+      "fn": 14,
+      "precision": 0.375,
+      "precision_ci95": [
+        0.2857,
+        0.4737
+      ],
+      "recall": 0.6818,
+      "recall_ci95": [
+        0.5476,
+        0.8158
+      ],
+      "f1": 0.4839,
+      "f1_ci95": [
+        0.3824,
+        0.5827
+      ],
+      "fp_spectral_water_ge25pct": 41,
+      "fp_spectral_water_ge25pct_or_400px": 47,
+      "unmapped_fp_share_ge25pct": 0.82,
+      "adj_precision_counting_unmapped_ge25pct": 0.8875
+    }
+  },
+  "water_asset_audit_bootstrap": {
+    "n_ponds": 281,
+    "utilization_pct": 73.41,
+    "utilization_pct_ci95": [
+      69.8993,
+      76.8394
+    ],
+    "active_ge40pct_share": 86.83,
+    "active_ge40pct_ci95": [
+      82.9181,
+      90.7473
+    ],
+    "dry_lt15pct_share": 5.34,
+    "dry_lt15pct_ci95": [
+      2.847,
+      8.1851
+    ]
+  },
+  "cpu_unit_economics": {
+    "tile_area_km2": 0.4956,
+    "pytorch_fp32_tiles_per_sec": 20.81,
+    "pytorch_fp32_km2_per_min": 618.9,
+    "onnx_fp32_tiles_per_sec": 18.69,
+    "onnx_fp32_km2_per_min": 555.7,
+    "dataset_251_tiles_pytorch_sec": 12.06,
+    "dataset_251_tiles_onnx_sec": 13.43,
+    "full_400km2_swath_onnx_sec": 43.2
+  }
+}

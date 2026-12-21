@@ -1,5 +1,6 @@
 # VISTAR — Vision-based Irrigation & Surface Water Target Analysis in Remote Sensing
 
+[![CI](https://github.com/human1sh/VISTAR/actions/workflows/ci.yml/badge.svg)](https://github.com/human1sh/VISTAR/actions/workflows/ci.yml)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-ee4c2c.svg)](https://pytorch.org/)
 [![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-FP32%20%2B%20Guardrails-005ced.svg)](https://onnxruntime.ai/)
@@ -20,7 +21,7 @@
 | **Question** | Can sub-metre Cartosat-3 imagery be used to audit small water assets at scale once geolocation error is removed? |
 | **Approach** | 2D FFT cross-correlation co-registration (fixes a ~56 m RPC offset vs OSM), leak-free spatial splits, YOLOv8n on false-colour tiles with EO-safe augmentation, polygon-exact audit of 281 ponds. |
 | **Baselines & validation** | Zero-training 4-band NDWI/NDVI baseline; off-the-shelf YOLOv8n trained without the fixes; 37 test tiles, 44 ponds. |
-| **Headline result** | AP@50 0.1058 → 0.3834 (3.6×) after diagnosing the 56 m shift and disabling hue/saturation augmentation; 1.62× the classical spectral baseline on AP@50. |
+| **Headline result** | AP@50 0.1058 → 0.3834 (3.6×; 95% tile-bootstrap CI `[0.2588–0.5497]`) after diagnosing the 56 m shift and disabling hue/saturation augmentation; 1.62× the classical spectral baseline on AP@50. Spectral audit shows **14/18 (77.8%)** default unmatched boxes contain ≥25% real open water (unmapped ponds missing from OSM), lifting adjusted precision `0.4706 → 0.8824`. |
 | **Limitations** | Small test set (44 ponds), so confidence intervals are wide. One district (Vizianagaram) and one acquisition date (30-Oct-2020). The audit's water-level logic relies on spectral indices. |
 | **Open questions** | Multi-date and multi-district validation, confidence intervals, a larger labelled set. |
 | **Reproduce** | See Quickstart below (unit tests run without raw data). |
@@ -68,7 +69,18 @@ Comparing our zero-training 4-band classical baseline against off-the-shelf `YOL
 | **YOLOv8n — FCC `512px` 35ep EO-Aug** *(default)* | Yes | 0.250 | 0.7397 | **0.3834** | **0.1569** | **0.4706** | 0.3636 | 0.4103 | 0.7692 | 16 / **18** / 28 |
 | **YOLOv8n — FCC `512px` 35ep EO-Aug** *(val-cal)* | Yes | 0.075 | 0.6930 | **0.3834** | **0.1569** | 0.3750 | **0.6818** | **0.4839** | **0.9394** | **30** / 50 / **14** |
 
-> **Key takeaway:** Without changing model architecture, diagnosing the `56 m` RPC shift and disabling hue/saturation distortion on NIR bands raised `AP@50` **3.6×** (`0.1058 → 0.3834`), outperforming the classical spectral baseline by **1.62× on `AP@50`** and **2.67× on `F1`** while cutting false alarms **4.1×** (`207 → 50`). Visual inspection (`r04_c23`) also shows several "false positives" are real unmapped ponds missing from OpenStreetMap.
+> **Key takeaway:** Without changing model architecture, diagnosing the `56 m` RPC shift and disabling hue/saturation distortion on NIR bands raised `AP@50` **3.6×** (`0.1058 → 0.3834`, 95% tile-cluster bootstrap CI **`[0.2588–0.5497]`**), outperforming the classical spectral baseline by **1.62× on `AP@50`** and **2.67× on `F1`** while cutting false alarms **4.1×** (`207 → 50`).
+
+### 2b. 95% Tile-Cluster Bootstrap CIs & Spectral Audit of "False Positives" (`scripts/polish_vistar_stats.py`)
+
+Evaluating every unmatched prediction box against the 4-band open-water mask (`NDWI >= 0.26` & `NDVI <= 0.18`) confirms that most "false positives" are **real unmapped ponds missing from OpenStreetMap** — turning raw detection scores into a transparent label-noise diagnostic:
+
+| Operating Point | `AP@50` [95% CI] | `Precision` [95% CI] | `Recall` [95% CI] | `F1` [95% CI] | FPs w/ ≥25% Real Water | Adjusted Precision |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`conf = 0.250`** *(default)* | **0.3834** `[0.259–0.550]` | `0.4706` `[0.297–0.656]` | `0.3636` `[0.209–0.511]` | `0.4103` `[0.254–0.539]` | **14 / 18 (`77.8%`)** | **`0.8824`** |
+| **`conf = 0.075`** *(val-cal)* | **0.3834** `[0.259–0.550]` | `0.3750` `[0.286–0.474]` | `0.6818` `[0.548–0.816]` | `0.4839` `[0.382–0.583]` | **41 / 50 (`82.0%`)** | **`0.8875`** |
+
+![Bootstrap CIs & Spectral FP Audit](outputs/figures/17_vistar_bootstrap_and_fp_audit.png)
 
 ![Precision-Recall & Validation Threshold Calibration](outputs/figures/08_pr_and_threshold_curves.png)
 
@@ -88,6 +100,8 @@ Benchmarked **end-to-end** (preprocess + forward + NMS) on `Intel Core i5-1035G1
 | **ONNX Runtime FP32** | 12.10 | 53.51 | **62.71** | 18.69 | 49.75 | **0.3834** | **0.0000** |
 | **ONNX Runtime INT8** *(auto-rejected)* | — | 61.56 | 66.66 | 16.24 | 57.62 | 0.3607 | -0.0227 *(> 0.02 gate)* |
 
+- **CPU Unit Economics (`0.4956 km²/tile` @ `1.1 m`):** `ONNX FP32` sustains **`18.69 tiles/s` (`555.7 km²/min`)** — sweeping all `251` dataset tiles in **`13.4 s`** and a full **`400 km²` Cartosat-3 swath in `43.2 s`** on a laptop CPU. Dynamic INT8 is intentionally **auto-rejected** by the `0.02` AP@50 drift guardrail (`-0.0227`).
+
 ![ONNX CPU Latency & Footprint Benchmark](outputs/figures/11_onnx_latency_benchmark.png)
 
 ---
@@ -103,6 +117,7 @@ Intersecting calibrated 4-band open-water masks (`NDWI >= 0.26` & `NDVI <= 0.18`
 | **District Swath Total** | **281** | **673.87** | **494.70** | **73.4%** | — | **244 (86.8%)** | **22 (7.8%)** | **15 (5.3%)** |
 
 - **Physical Robustness (`NDWI = 0.26 ± 0.02`):** Perturbing the NDWI threshold across `{0.24, 0.26, 0.28}` keeps overall utilization tightly bounded at **`73.4% ± 3.0%`** (`76.2% / 73.4% / 70.4%`) and critical dry/overgrown counts at `14 / 15 / 17`.
+- **95% Pond-Level Bootstrap CIs (`B = 10,000`, `n = 281`):** Overall utilization **`73.41% [69.90–76.84%]`**, active (`≥40%`) **`86.83% [82.92–90.75%]`**, dry/overgrown (`<15%`) **`5.34% [2.85–8.19%]`**.
 
 ![Spectral Signature Audit](outputs/figures/12_spectral_signature_audit.png)
 
