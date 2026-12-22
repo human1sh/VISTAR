@@ -22,7 +22,7 @@
 | **Approach** | 2D FFT cross-correlation co-registration (fixes a ~56 m RPC offset vs OSM), leak-free spatial splits, YOLOv8n on false-colour tiles with EO-safe augmentation, polygon-exact audit of 281 ponds. |
 | **Baselines & validation** | Zero-training 4-band NDWI/NDVI baseline; off-the-shelf YOLOv8n trained without the fixes; 37 test tiles, 44 ponds. |
 | **Headline result** | AP@50 0.1058 → 0.3834 (3.6×; 95% tile-bootstrap CI `[0.2588–0.5497]`) after diagnosing the 56 m shift and disabling hue/saturation augmentation; 1.62× the classical spectral baseline on AP@50. Spectral audit shows **14/18 (77.8%)** default unmatched boxes contain ≥25% real open water (unmapped ponds missing from OSM), lifting adjusted precision `0.4706 → 0.8824`. |
-| **Limitations** | Small test set (44 ponds), so confidence intervals are wide. One district (Vizianagaram) and one acquisition date (30-Oct-2020). The audit's water-level logic relies on spectral indices. |
+| **Limitations** | Small test set (44 ponds), so confidence intervals are wide. One district (Vizianagaram) and one acquisition date (30-Oct-2020). Sub-5 m `Cartosat-3 MX` imagery is priced/restricted for non-government users on Bhoonidhi (unlike open `LISS-3`/`EOS-04`). The audit's water-level logic relies on spectral indices. |
 | **Open questions** | Multi-date and multi-district validation, confidence intervals, a larger labelled set. |
 | **Reproduce** | See Quickstart below (unit tests run without raw data). |
 
@@ -78,6 +78,17 @@ Evaluating every unmatched prediction box against the 4-band open-water mask (`N
 | Operating Point | `AP@50` [95% CI] | `Precision` [95% CI] | `Recall` [95% CI] | `F1` [95% CI] | FPs w/ ≥25% Real Water | Adjusted Precision |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`conf = 0.250`** *(default)* | **0.3834** `[0.259–0.550]` | `0.4706` `[0.297–0.656]` | `0.3636` `[0.209–0.511]` | `0.4103` `[0.254–0.539]` | **14 / 18 (`77.8%`)** | **`0.8824`** |
+
+### 2c. 4-State GIS Inventory Reconciliation (`scripts/build_inventory_reconciliation.py` → `outputs/reports/inventory_reconciliation.json`)
+Reconciles `281` existing OSM pond polygons against `Cartosat-3` `NDWI/NDVI` observations plus unmatched `YOLOv8n` detections (`≥25%` real open water):
+
+| Reconciliation State | Count | Action for Asset Manager |
+| :--- | :---: | :--- |
+| **Verified Active (`fill ≥ 40%`)** | **`244`** | Confirm active status in registry |
+| **Partial / Seasonal Update (`15–40%`)** | **`22`** | Review shoreline/seasonal geometry |
+| **Dry / Missing (`fill < 15%`)** | **`14`** | Dispatch field investigation (siltation / encroachment) |
+| **Unobserved (swath edge)** | **`1`** | Queue next pass |
+| **New Unmapped Asset Candidates (`conf=0.25` / `0.075`)** | **`14` / `41`** | Add verified water bodies missing from OSM |
 | **`conf = 0.075`** *(val-cal)* | **0.3834** `[0.259–0.550]` | `0.3750` `[0.286–0.474]` | `0.6818` `[0.548–0.816]` | `0.4839` `[0.382–0.583]` | **41 / 50 (`82.0%`)** | **`0.8875`** |
 
 ![Bootstrap CIs & Spectral FP Audit](outputs/figures/17_vistar_bootstrap_and_fp_audit.png)
@@ -179,3 +190,14 @@ To quantify why domain-specific EO physics beats naive off-the-shelf visual embe
 
 - **Tile-level water presence:** `ROC AUC = 0.6187` · `AP = 0.9001` *(class-imbalanced: 32/37 positive)* · `F1 = 0.8889`
 - **CPU latency:** **`253.35 ms / tile`** — and zero sub-pixel geolocation correction (unlike VISTAR's `56 m` FFT fix lifting box-level `AP@50` from `0.106 → 0.383`).
+
+---
+
+## RPC Generalization Note & What a Hiring Team Can Reuse Tomorrow
+- **56 m RPC shift note:** Measured on one un-orthorectified `Cartosat-3 MX` scene (`30-Oct-2020`, Vizianagaram, uniform to `±2 px` across all four quadrants); **do not assume the same offset magnitude** on other dates/orbits — re-estimate `(dx, dy)` per scene with the 2D FFT co-registration step in `src/data/tiling.py`.
+- **Reusable Artifacts:** `outputs/models/vistar_yolov8n_fp32.onnx` (`12.1 MB`, ship FP32; INT8 discarded by guardrail), `outputs/reports/onnx_benchmark.json`, `outputs/reports/polish_stats.json`, `outputs/reports/inventory_reconciliation.json` (4-state reconciliation across `281` OSM polygons + size bins), and **`outputs/reports/liss3_multiregion_eval.json`**.
+
+### Free-Data Multi-Region `ResourceSat-2A LISS-3` (`23.5 m`) Generalization (`scripts/eval_free_liss3_multiregion.py`)
+Tests how much of the paid `1.1 m` `Cartosat-3` inventory survives on **free Dec 2026 ISRO `LISS-3 L2`** imagery (`MNDWI > 0 & NDVI < 0.2`) and scales zero-shot to a second major Indian city:
+- **Vizianagaram (`2026-12-09`, Path `104`, `280/280` ref ponds covered):** **`97 / 280` (`34.6%`)** recovered — strictly monotonic by pond area: **`<0.5 ha`: `9.5%` (`4/42`)** · **`0.5–1.5 ha`: `22.9%` (`24/105`)** · **`1.5–5.0 ha`: `51.5%` (`52/101`)** · **`≥5.0 ha`: `53.1%` (`17/32`)** *(reflects both `23.5 m` vs `1.1 m` resolution loss and Oct 2020 → Dec 2026 seasonal/multi-year change)*.
+- **Bengaluru (`2026-12-13`, zero-shot, `43.9M` valid px):** **`34,056.5 ha`** open water · **`7,096`** bodies `≥0.5 ha` · **`695`** lakes/reservoirs `≥5.0 ha` · `MNDWI vs. NDWI IoU = 0.2834`.

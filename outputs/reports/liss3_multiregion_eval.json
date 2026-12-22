@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "data_mode": "REAL_SOVEREIGN_FREE_ISRO",
+  "regions": [
+    {
+      "aoi": "vizianagaram",
+      "sensor": "ResourceSat-2A LISS-3 L2 (23.5 m, free)",
+      "px_area_m2": 576.0,
+      "valid_px": 43864637,
+      "water_area_ha_full_scene": 759647.3,
+      "cartosat3_ref_ponds_covered": 280,
+      "liss3_ponds_recovered": 97,
+      "overall_recovery_rate": 0.3464,
+      "recovery_by_size_bin_ha": {
+        "<0.5_ha": {
+          "hit": 4,
+          "total": 42,
+          "survival_rate": 0.0952
+        },
+        "0.5-1.5_ha": {
+          "hit": 24,
+          "total": 105,
+          "survival_rate": 0.2286
+        },
+        "1.5-5.0_ha": {
+          "hit": 52,
+          "total": 101,
+          "survival_rate": 0.5149
+        },
+        ">=5.0_ha": {
+          "hit": 17,
+          "total": 32,
+          "survival_rate": 0.5312
+        }
+      },
+      "note": "Compares Dec 2026 free LISS-3 (23.5 m) against Oct 2020 Cartosat-3 (1.1 m) reference polygons (seasonal/multi-year difference applies)."
+    },
+    {
+      "aoi": "bengaluru",
+      "sensor": "ResourceSat-2A LISS-3 L2 (23.5 m, free)",
+      "px_area_m2": 576.0,
+      "valid_px": 43930972,
+      "total_water_ha": 34056.5,
+      "water_bodies_ge_0p5ha": 7096,
+      "water_bodies_ge_5ha": 695,
+      "mndwi_vs_ndwi_iou": 0.2834
+    }
+  ]
+}
