@@ -4,10 +4,11 @@
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-ee4c2c.svg)](https://pytorch.org/)
 [![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-FP32%20%2B%20Guardrails-005ced.svg)](https://onnxruntime.ai/)
-[![Tests](https://img.shields.io/badge/pytest-11%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-22%20passed-brightgreen.svg)](tests/)
+[![Version](https://img.shields.io/badge/release-v2.0.0-023e8a.svg)](CITATION.cff)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**VISTAR** is a reproducible Earth Observation (EO) computer vision and spectral-hydrology pipeline for **automated pond and irrigation-tank detection (`pond`)** and **post-monsoon water-asset utilization auditing** on **ISRO Cartosat-3 MX (`1.1 m`, 4-band)** satellite imagery over Vizianagaram, Andhra Pradesh.
+**VISTAR v2.0** is a reproducible Earth Observation (EO) computer vision and spectral-hydrology pipeline for **planning, quantifying, and monitoring village ponds and irrigation tanks** on **100% free ISRO satellite data** (`ResourceSat-2A LISS-3`, optional `EOS-04` SAR & `CartoDEM 30 m`), anchored to our **high-resolution `Cartosat-3 MX` (`1.1 m`, 4-band) reference benchmark** over Vizianagaram, Andhra Pradesh.
 
 - **Plain-Language Stakeholder Report:** [outputs/reports/REPORT_SIMPLE.md](outputs/reports/REPORT_SIMPLE.md) *(for district planners, MGNREGA / Mission Amrit Sarovar teams)*
 - **Technical EO & Ablation Report:** [outputs/reports/REPORT_TECHNICAL.md](outputs/reports/REPORT_TECHNICAL.md) *(for remote-sensing & applied ML reviewers)*
@@ -201,3 +202,51 @@ To quantify why domain-specific EO physics beats naive off-the-shelf visual embe
 Tests how much of the paid `1.1 m` `Cartosat-3` inventory survives on **free Dec 2026 ISRO `LISS-3 L2`** imagery (`MNDWI > 0 & NDVI < 0.2`) and scales zero-shot to a second major Indian city:
 - **Vizianagaram (`2026-12-09`, Path `104`, `280/280` ref ponds covered):** **`97 / 280` (`34.6%`)** recovered — strictly monotonic by pond area: **`<0.5 ha`: `9.5%` (`4/42`)** · **`0.5–1.5 ha`: `22.9%` (`24/105`)** · **`1.5–5.0 ha`: `51.5%` (`52/101`)** · **`≥5.0 ha`: `53.1%` (`17/32`)** *(reflects both `23.5 m` vs `1.1 m` resolution loss and Oct 2020 → Dec 2026 seasonal/multi-year change)*.
 - **Bengaluru (`2026-12-13`, zero-shot, `43.9M` valid px):** **`34,056.5 ha`** open water · **`7,096`** bodies `≥0.5 ha` · **`695`** lakes/reservoirs `≥5.0 ha` · `MNDWI vs. NDWI IoU = 0.2834`.
+
+---
+
+## 6. VISTAR v2.0 Extension — Free ISRO Hydrology, SAR+Optical Fusion & Change Tracking
+
+All v2.0 modules live directly inside VISTAR's native `src/`, `scripts/`, `tests/`, and `outputs/` layout (no separate folders), preserving the `Cartosat-3` benchmark above while adding four new capabilities:
+
+| Module | Script | Key Artifacts |
+| :--- | :--- | :--- |
+| **`src/eval/hydro_siting.py`** — D8 flow direction/accumulation & check-dam candidate ranking | `scripts/run_hydro_siting.py` | `outputs/reports/siting_sites.geojson`, [18_d8_checkdam_siting.png](outputs/figures/18_d8_checkdam_siting.png) |
+| **`src/eval/eac_volume.py`** — Relative Elevation–Area–Capacity (EAC) curves (`±7.5 m` CartoDEM RMSE screening caveat) | `scripts/run_hydro_siting.py` | `outputs/reports/eac_storage_report.json`, [19_eac_storage_curves.png](outputs/figures/19_eac_storage_curves.png) |
+| **`src/data/sar_opt_align.py`**, **`src/models/seg_baselines.py`**, **`src/models/fusion_seg_net.py`** — 7-ch `[G,R,NIR,SWIR,HH,HV,m_opt]` `FusionUNet` (`p=0.40` optical dropout) vs. `MNDWI/Otsu`, `SAR-only`, `Random Forest` + ONNX FP32/INT8 | `scripts/run_fusion_seg_eval.py` | `outputs/reports/fusion_seg_eval.json`, `outputs/models/vistar_fusion_unet_fp32.onnx`, [20_sar_opt_dropout_fusion.png](outputs/figures/20_sar_opt_dropout_fusion.png) |
+| **`src/eval/change_tracker.py`** — Bi-temporal `T1 → T2` state machine (`permanent` / `seasonal` / `drying_early` / `newly_observed` / `uncertain`) | `scripts/run_fusion_seg_eval.py` | `outputs/reports/bitemporal_change_report.json`, [21_bitemporal_water_change.png](outputs/figures/21_bitemporal_water_change.png) |
+| **`src/data/bhoonidhi.py`** — Clean public NRSC Bhoonidhi STAC query client (`BHOONIDHI_USER_ID` / `BHOONIDHI_PASSWORD` via env or local `.env`) | `scripts/fetch_isro_v2_data.py` | Fetches coincident `EOS-04 MRS`, `CartoDEM 30 m`, optional `LISS-4 MX` |
+
+### Key v2.0 Benchmark Numbers & Honest Data-Mode Caveats
+- **ONNX CPU Deployment (`vistar_fusion_unet_fp32.onnx`):** **`51.08 KB`** FP32 · **`p50 = 5.36 ms`**, **`p95 = 12.22 ms`** (`1×7×128×128` CPU) · `int8_guardrail_passed = true` *(dynamic INT8 grew to `158.3 KB` due to QDQ overhead on this compact Conv model, so FP32 is recommended)*.
+- **Zero-Shot Cloud Dropout Sweep (`Bengaluru 2026-12-13 + EOS-04 MRS 2026-12-17`, `REAL_SOVEREIGN_FREE_ISRO_LISS3_PLUS_EOS04_MRS`):** Trained on **real** `Vizianagaram` `LISS-3` (`2026-12-09`) + NRSC-calibrated `EOS-04 MRS` (`2026-12-19`, `dB = 20·log10(DN) - K_dB` from `product.xml`) with `p=0.40` optical dropout:
+  - **0% cloud (clear sky):** `MNDWI/Otsu` leads (`IoU 0.713 / F1 0.833`); compact `8`-chip `FusionUNet` has high recall (`0.973`) but low precision (`IoU 0.111 / F1 0.199`).
+  - **50% cloud:** `MNDWI/Otsu` `0.709`, `FusionUNet` `0.204`, `SAR Threshold` `0.161`, `RF` `0.127`.
+  - **100% cloud (monsoon blackout):** **`FusionUNet` wins every baseline — `IoU 0.376 / F1 0.547` (`2.3×` `SAR Threshold` `0.161 / 0.277`, `4.6×` `RF` `0.082 / 0.151`, while optical `MNDWI/Otsu` collapses to `0.000`).**
+  - **Arid stress test (`Anantapur 2026-12-13 + EOS-04 MRS 2026-12-17`, zero-shot):** In sparse drought-prone terrain, all methods degrade sharply (`0%`: `MNDWI 0.080`, `RF 0.067`, `FusionUNet 0.028`, `SAR 0.005`), flagging arid-region domain shift and small-tank sparsity as an explicit limitation for future local fine-tuning.
+- **D8 Siting & Relative EAC (`REAL_CARTODEM_30M_PLUS_LISS3`):** `20` ranked check-dam candidates + `4` water-basin relative EAC curves computed on **real `CartoDEM 30 m`** reprojected onto `EPSG:32644` *(caveat: `±7.5 m` vertical RMSE makes EAC a **relative screening index**, not survey bathymetry)*.
+- **Bi-Temporal Change (`REAL_BITEMPORAL_LISS3`):** `101,613 / 102,400` overlapping valid pixels between `Vizianagaram P104 (2026-12-09)` and `P105 (2026-12-14)` reprojected onto `EPSG:32644` *(note: adjacent-path 5-day differences include un-normalized viewing/haze effects)*.
+
+| D8 Check-Dam Siting Map | Relative EAC Curves (±RMSE) |
+| :---: | :---: |
+| ![D8 Check-Dam Siting](outputs/figures/18_d8_checkdam_siting.png) | ![Relative EAC Curves](outputs/figures/19_eac_storage_curves.png) |
+
+| SAR + Optical Dropout Fusion | Bi-Temporal T1 → T2 Change Map |
+| :---: | :---: |
+| ![SAR+Optical Dropout Fusion](outputs/figures/20_sar_opt_dropout_fusion.png) | ![Bi-Temporal Change](outputs/figures/21_bitemporal_water_change.png) |
+
+---
+
+## 7. Three-City Free ISRO Water-Infra & Drought-Stress Audit (`scripts/run_multicity_drought_audit.py`)
+
+Apples-to-apples **`30.7 × 30.7 km` (`943.7 km²`)** city-centered windows using **100% real free ISRO `ResourceSat-2A LISS-3 L2` + `CartoDEM 30 m`** (Dec 9–13, 2026; coastal components `>5,000 ha` excluded):
+
+| City (Infra Tier) | LISS-3 Date | Bodies `≥0.5 ha` | Bodies / `1,000 km²` | Inland Water Area | Mean `NDVI` | Top D8 Catchment | Drought-Stress Index (`0–100`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Bengaluru, KA** *(High — Urban Lake Chain)* | `2026-12-13` | **`3,768`** | **`3,992.8`** | `20,925.7 ha` (`22.2%`)* | `0.306` | `355.7 ha` | **`17.0`** |
+| **Vizianagaram, AP** *(Mid — Rural Tanks)* | `2026-12-09` | **`1,386`** | **`1,468.8`** | `4,198.4 ha` (`4.45%`) | **`0.419`** | `369.6 ha` | **`68.2`** |
+| **Anantapur, AP** *(Struggling — Drought-Prone)* | `2026-12-13` | **`683`** | **`723.7`** | `7,628.6 ha` (`8.08%`) | **`0.253`** | `201.8 ha` | **`90.8`** |
+
+*\*Caveat: Optical `MNDWI > 0` can include dark urban built-up shadows in dense cores (e.g., Bengaluru), and `CartoDEM` heights are ellipsoidal (hence coastal Vizianagaram's negative median `-16.7 m`). Pairing with `EOS-04 SAR MRS` (coincident Dec 17–19, 2026 scenes identified on Bhoonidhi) eliminates urban shadow false positives.*
+
+![3-City Free ISRO Drought & Water-Infra Comparison](outputs/figures/22_multicity_drought_comparison.png)

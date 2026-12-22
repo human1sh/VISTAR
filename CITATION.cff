@@ -8,11 +8,14 @@ authors:
     orcid: "https://orcid.org/0000-0001-9477-1057"
 repository-code: "https://github.com/human1sh/VISTAR"
 license: MIT
-version: "1.0.0"
+version: "2.0.0"
 keywords:
   - Earth Observation
+  - ISRO ResourceSat-2A LISS-3
+  - ISRO EOS-04 SAR
+  - CartoDEM
   - ISRO Cartosat-3
   - Remote Sensing
   - Rural Water Asset Auditing
-  - Object Detection
+  - Semantic Segmentation
   - ONNX Runtime

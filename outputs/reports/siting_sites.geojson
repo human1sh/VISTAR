@@ -1,0 +1,436 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "PROJCS[\"WGS 84 / UTM zone 44N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.25722293287,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",81],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32644\"]]"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          742165.44,
+          2009016.0
+        ]
+      },
+      "properties": {
+        "rank": 1,
+        "score": 0.8282,
+        "flow_accum_cells": 1462,
+        "catchment_ha": 84.21,
+        "slope_deg": 0.32,
+        "elevation_m": -5.64,
+        "water_nearby": true,
+        "row": 185,
+        "col": 162
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          746629.44,
+          2010840.0
+        ]
+      },
+      "properties": {
+        "rank": 2,
+        "score": 0.8261,
+        "flow_accum_cells": 1107,
+        "catchment_ha": 63.76,
+        "slope_deg": 0.81,
+        "elevation_m": 14.3,
+        "water_nearby": false,
+        "row": 109,
+        "col": 348
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          744517.44,
+          2008248.0
+        ]
+      },
+      "properties": {
+        "rank": 3,
+        "score": 0.8201,
+        "flow_accum_cells": 1103,
+        "catchment_ha": 63.53,
+        "slope_deg": 0.66,
+        "elevation_m": -6.56,
+        "water_nearby": false,
+        "row": 217,
+        "col": 260
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          744781.44,
+          2010792.0
+        ]
+      },
+      "properties": {
+        "rank": 4,
+        "score": 0.8199,
+        "flow_accum_cells": 1416,
+        "catchment_ha": 81.56,
+        "slope_deg": 0.14,
+        "elevation_m": 6.46,
+        "water_nearby": true,
+        "row": 111,
+        "col": 271
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          743269.44,
+          2011272.0
+        ]
+      },
+      "properties": {
+        "rank": 5,
+        "score": 0.8171,
+        "flow_accum_cells": 1053,
+        "catchment_ha": 60.65,
+        "slope_deg": 0.54,
+        "elevation_m": 7.81,
+        "water_nearby": true,
+        "row": 91,
+        "col": 208
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          741541.44,
+          2010960.0
+        ]
+      },
+      "properties": {
+        "rank": 6,
+        "score": 0.8083,
+        "flow_accum_cells": 1093,
+        "catchment_ha": 62.96,
+        "slope_deg": 0.46,
+        "elevation_m": -2.71,
+        "water_nearby": false,
+        "row": 104,
+        "col": 136
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          745069.44,
+          2013456.0
+        ]
+      },
+      "properties": {
+        "rank": 7,
+        "score": 0.8083,
+        "flow_accum_cells": 782,
+        "catchment_ha": 45.04,
+        "slope_deg": 1.44,
+        "elevation_m": 23.75,
+        "water_nearby": false,
+        "row": 0,
+        "col": 283
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          742981.44,
+          2008992.0
+        ]
+      },
+      "properties": {
+        "rank": 8,
+        "score": 0.8058,
+        "flow_accum_cells": 962,
+        "catchment_ha": 55.41,
+        "slope_deg": 0.99,
+        "elevation_m": -0.38,
+        "water_nearby": false,
+        "row": 186,
+        "col": 196
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          745453.44,
+          2008752.0
+        ]
+      },
+      "properties": {
+        "rank": 9,
+        "score": 0.8025,
+        "flow_accum_cells": 986,
+        "catchment_ha": 56.79,
+        "slope_deg": 0.62,
+        "elevation_m": -8.69,
+        "water_nearby": false,
+        "row": 196,
+        "col": 299
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          746581.44,
+          2013336.0
+        ]
+      },
+      "properties": {
+        "rank": 10,
+        "score": 0.8023,
+        "flow_accum_cells": 471,
+        "catchment_ha": 27.13,
+        "slope_deg": 2.39,
+        "elevation_m": 35.86,
+        "water_nearby": false,
+        "row": 5,
+        "col": 346
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          741373.44,
+          2008584.0
+        ]
+      },
+      "properties": {
+        "rank": 11,
+        "score": 0.8011,
+        "flow_accum_cells": 839,
+        "catchment_ha": 48.33,
+        "slope_deg": 0.88,
+        "elevation_m": -9.21,
+        "water_nearby": false,
+        "row": 203,
+        "col": 129
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          744541.44,
+          2011464.0
+        ]
+      },
+      "properties": {
+        "rank": 12,
+        "score": 0.7996,
+        "flow_accum_cells": 866,
+        "catchment_ha": 49.88,
+        "slope_deg": 0.68,
+        "elevation_m": 15.0,
+        "water_nearby": false,
+        "row": 83,
+        "col": 261
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          743197.44,
+          2008488.0
+        ]
+      },
+      "properties": {
+        "rank": 13,
+        "score": 0.7964,
+        "flow_accum_cells": 881,
+        "catchment_ha": 50.75,
+        "slope_deg": 1.03,
+        "elevation_m": -3.87,
+        "water_nearby": false,
+        "row": 207,
+        "col": 205
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          746653.44,
+          2012088.0
+        ]
+      },
+      "properties": {
+        "rank": 14,
+        "score": 0.7948,
+        "flow_accum_cells": 722,
+        "catchment_ha": 41.59,
+        "slope_deg": 1.46,
+        "elevation_m": 32.22,
+        "water_nearby": false,
+        "row": 57,
+        "col": 349
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          743989.44,
+          2013312.0
+        ]
+      },
+      "properties": {
+        "rank": 15,
+        "score": 0.7892,
+        "flow_accum_cells": 573,
+        "catchment_ha": 33.0,
+        "slope_deg": 1.26,
+        "elevation_m": 15.63,
+        "water_nearby": true,
+        "row": 6,
+        "col": 238
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          744925.44,
+          2011608.0
+        ]
+      },
+      "properties": {
+        "rank": 16,
+        "score": 0.787,
+        "flow_accum_cells": 656,
+        "catchment_ha": 37.79,
+        "slope_deg": 1.32,
+        "elevation_m": 21.28,
+        "water_nearby": false,
+        "row": 77,
+        "col": 277
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          741589.44,
+          2012904.0
+        ]
+      },
+      "properties": {
+        "rank": 17,
+        "score": 0.786,
+        "flow_accum_cells": 866,
+        "catchment_ha": 49.88,
+        "slope_deg": 0.47,
+        "elevation_m": -3.81,
+        "water_nearby": true,
+        "row": 23,
+        "col": 138
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          740125.44,
+          2011512.0
+        ]
+      },
+      "properties": {
+        "rank": 18,
+        "score": 0.7764,
+        "flow_accum_cells": 691,
+        "catchment_ha": 39.8,
+        "slope_deg": 0.1,
+        "elevation_m": -10.34,
+        "water_nearby": false,
+        "row": 81,
+        "col": 77
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          742837.44,
+          2012400.0
+        ]
+      },
+      "properties": {
+        "rank": 19,
+        "score": 0.7761,
+        "flow_accum_cells": 891,
+        "catchment_ha": 51.32,
+        "slope_deg": 0.16,
+        "elevation_m": 7.26,
+        "water_nearby": false,
+        "row": 44,
+        "col": 190
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          743317.44,
+          2005728.0
+        ]
+      },
+      "properties": {
+        "rank": 20,
+        "score": 0.7759,
+        "flow_accum_cells": 438,
+        "catchment_ha": 25.23,
+        "slope_deg": 1.51,
+        "elevation_m": -15.99,
+        "water_nearby": false,
+        "row": 322,
+        "col": 210
+      }
+    }
+  ],
+  "metadata": {
+    "data_mode": "REAL_CARTODEM_30M_PLUS_LISS3",
+    "pixel_size_m": 24.0,
+    "n_candidates": 20
+  }
+}

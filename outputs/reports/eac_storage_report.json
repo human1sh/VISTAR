@@ -1,0 +1,492 @@
+{
+  "schema_version": "2.0",
+  "data_mode": "REAL_CARTODEM_30M_PLUS_LISS3",
+  "vertical_rmse_m": 7.5,
+  "is_screening_proxy_only": true,
+  "basins": [
+    {
+      "basin_id": "basin_01",
+      "pixel_size_m": 24.0,
+      "base_elevation_m": -17.35,
+      "crest_elevation_m": -16.61,
+      "max_area_ha": 9.216,
+      "max_relative_volume_m3": 42372.2,
+      "vertical_rmse_m": 7.5,
+      "is_screening_proxy_only": true,
+      "caveat": "Relative storage screening proxy only (CartoDEM 30 m vertical RMSE ~\u00b17.5 m). Not survey-grade bathymetry.",
+      "curve": [
+        {
+          "elevation_m": -17.35,
+          "height_above_min_m": 0.0,
+          "area_m2": 2304.0,
+          "area_ha": 0.23,
+          "volume_m3": 0.0,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 1152.0
+        },
+        {
+          "elevation_m": -17.28,
+          "height_above_min_m": 0.07,
+          "area_m2": 8640.0,
+          "area_ha": 0.864,
+          "volume_m3": 366.9,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 4686.9
+        },
+        {
+          "elevation_m": -17.22,
+          "height_above_min_m": 0.13,
+          "area_m2": 17856.0,
+          "area_ha": 1.786,
+          "volume_m3": 1255.3,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 10183.3
+        },
+        {
+          "elevation_m": -17.15,
+          "height_above_min_m": 0.2,
+          "area_m2": 32256.0,
+          "area_ha": 3.226,
+          "volume_m3": 2935.5,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 19063.5
+        },
+        {
+          "elevation_m": -17.08,
+          "height_above_min_m": 0.27,
+          "area_m2": 48960.0,
+          "area_ha": 4.896,
+          "volume_m3": 5658.6,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 30138.6
+        },
+        {
+          "elevation_m": -17.02,
+          "height_above_min_m": 0.34,
+          "area_m2": 59904.0,
+          "area_ha": 5.99,
+          "volume_m3": 9308.8,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 39260.8
+        },
+        {
+          "elevation_m": -16.95,
+          "height_above_min_m": 0.4,
+          "area_m2": 73728.0,
+          "area_ha": 7.373,
+          "volume_m3": 13789.3,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 50653.3
+        },
+        {
+          "elevation_m": -16.88,
+          "height_above_min_m": 0.47,
+          "area_m2": 79488.0,
+          "area_ha": 7.949,
+          "volume_m3": 18926.5,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 58670.5
+        },
+        {
+          "elevation_m": -16.82,
+          "height_above_min_m": 0.54,
+          "area_m2": 85824.0,
+          "area_ha": 8.582,
+          "volume_m3": 24469.3,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 70510.9
+        },
+        {
+          "elevation_m": -16.75,
+          "height_above_min_m": 0.6,
+          "area_m2": 87552.0,
+          "area_ha": 8.755,
+          "volume_m3": 30282.4,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 83122.1
+        },
+        {
+          "elevation_m": -16.68,
+          "height_above_min_m": 0.67,
+          "area_m2": 90432.0,
+          "area_ha": 9.043,
+          "volume_m3": 36250.1,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 96892.1
+        },
+        {
+          "elevation_m": -16.61,
+          "height_above_min_m": 0.74,
+          "area_m2": 92160.0,
+          "area_ha": 9.216,
+          "volume_m3": 42372.2,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 110353.1
+        }
+      ]
+    },
+    {
+      "basin_id": "basin_02",
+      "pixel_size_m": 24.0,
+      "base_elevation_m": 5.37,
+      "crest_elevation_m": 7.85,
+      "max_area_ha": 7.891,
+      "max_relative_volume_m3": 93008.0,
+      "vertical_rmse_m": 7.5,
+      "is_screening_proxy_only": true,
+      "caveat": "Relative storage screening proxy only (CartoDEM 30 m vertical RMSE ~\u00b17.5 m). Not survey-grade bathymetry.",
+      "curve": [
+        {
+          "elevation_m": 5.37,
+          "height_above_min_m": 0.0,
+          "area_m2": 1728.0,
+          "area_ha": 0.173,
+          "volume_m3": 0.0,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 864.0
+        },
+        {
+          "elevation_m": 5.6,
+          "height_above_min_m": 0.22,
+          "area_m2": 2880.0,
+          "area_ha": 0.288,
+          "volume_m3": 517.4,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 1957.4
+        },
+        {
+          "elevation_m": 5.82,
+          "height_above_min_m": 0.45,
+          "area_m2": 5184.0,
+          "area_ha": 0.518,
+          "volume_m3": 1422.9,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 4014.9
+        },
+        {
+          "elevation_m": 6.05,
+          "height_above_min_m": 0.67,
+          "area_m2": 9792.0,
+          "area_ha": 0.979,
+          "volume_m3": 3104.6,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 9701.8
+        },
+        {
+          "elevation_m": 6.27,
+          "height_above_min_m": 0.9,
+          "area_m2": 15552.0,
+          "area_ha": 1.555,
+          "volume_m3": 5950.4,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 19921.0
+        },
+        {
+          "elevation_m": 6.5,
+          "height_above_min_m": 1.12,
+          "area_m2": 29952.0,
+          "area_ha": 2.995,
+          "volume_m3": 11060.1,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 44693.0
+        },
+        {
+          "elevation_m": 6.72,
+          "height_above_min_m": 1.35,
+          "area_m2": 44928.0,
+          "area_ha": 4.493,
+          "volume_m3": 19468.3,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 80007.6
+        },
+        {
+          "elevation_m": 6.95,
+          "height_above_min_m": 1.57,
+          "area_m2": 55296.0,
+          "area_ha": 5.53,
+          "volume_m3": 30722.4,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 117650.6
+        },
+        {
+          "elevation_m": 7.17,
+          "height_above_min_m": 1.8,
+          "area_m2": 65664.0,
+          "area_ha": 6.566,
+          "volume_m3": 44304.9,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 162278.9
+        },
+        {
+          "elevation_m": 7.4,
+          "height_above_min_m": 2.02,
+          "area_m2": 70272.0,
+          "area_ha": 7.027,
+          "volume_m3": 59569.1,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 191329.1
+        },
+        {
+          "elevation_m": 7.62,
+          "height_above_min_m": 2.25,
+          "area_m2": 74304.0,
+          "area_ha": 7.43,
+          "volume_m3": 75803.5,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 215123.5
+        },
+        {
+          "elevation_m": 7.85,
+          "height_above_min_m": 2.47,
+          "area_m2": 78912.0,
+          "area_ha": 7.891,
+          "volume_m3": 93008.0,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 240968.0
+        }
+      ]
+    },
+    {
+      "basin_id": "basin_03",
+      "pixel_size_m": 24.0,
+      "base_elevation_m": -2.77,
+      "crest_elevation_m": -1.42,
+      "max_area_ha": 5.126,
+      "max_relative_volume_m3": 38385.0,
+      "vertical_rmse_m": 7.5,
+      "is_screening_proxy_only": true,
+      "caveat": "Relative storage screening proxy only (CartoDEM 30 m vertical RMSE ~\u00b17.5 m). Not survey-grade bathymetry.",
+      "curve": [
+        {
+          "elevation_m": -2.77,
+          "height_above_min_m": 0.0,
+          "area_m2": 1152.0,
+          "area_ha": 0.115,
+          "volume_m3": 0.0,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 576.0
+        },
+        {
+          "elevation_m": -2.65,
+          "height_above_min_m": 0.12,
+          "area_m2": 8064.0,
+          "area_ha": 0.806,
+          "volume_m3": 567.1,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 4599.1
+        },
+        {
+          "elevation_m": -2.53,
+          "height_above_min_m": 0.25,
+          "area_m2": 10944.0,
+          "area_ha": 1.094,
+          "volume_m3": 1736.7,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 7208.7
+        },
+        {
+          "elevation_m": -2.41,
+          "height_above_min_m": 0.37,
+          "area_m2": 15552.0,
+          "area_ha": 1.555,
+          "volume_m3": 3367.1,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 11143.1
+        },
+        {
+          "elevation_m": -2.28,
+          "height_above_min_m": 0.49,
+          "area_m2": 21888.0,
+          "area_ha": 2.189,
+          "volume_m3": 5670.9,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 16614.9
+        },
+        {
+          "elevation_m": -2.16,
+          "height_above_min_m": 0.62,
+          "area_m2": 26496.0,
+          "area_ha": 2.65,
+          "volume_m3": 8648.1,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 24952.0
+        },
+        {
+          "elevation_m": -2.04,
+          "height_above_min_m": 0.74,
+          "area_m2": 32256.0,
+          "area_ha": 3.226,
+          "volume_m3": 12263.4,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 36081.2
+        },
+        {
+          "elevation_m": -1.91,
+          "height_above_min_m": 0.86,
+          "area_m2": 37440.0,
+          "area_ha": 3.744,
+          "volume_m3": 16552.0,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 48805.3
+        },
+        {
+          "elevation_m": -1.79,
+          "height_above_min_m": 0.98,
+          "area_m2": 40320.0,
+          "area_ha": 4.032,
+          "volume_m3": 21336.8,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 61033.3
+        },
+        {
+          "elevation_m": -1.67,
+          "height_above_min_m": 1.11,
+          "area_m2": 44352.0,
+          "area_ha": 4.435,
+          "volume_m3": 26547.0,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 75671.3
+        },
+        {
+          "elevation_m": -1.54,
+          "height_above_min_m": 1.23,
+          "area_m2": 48384.0,
+          "area_ha": 4.838,
+          "volume_m3": 32253.3,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 91798.0
+        },
+        {
+          "elevation_m": -1.42,
+          "height_above_min_m": 1.35,
+          "area_m2": 51264.0,
+          "area_ha": 5.126,
+          "volume_m3": 38385.0,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 107782.9
+        }
+      ]
+    },
+    {
+      "basin_id": "basin_04",
+      "pixel_size_m": 24.0,
+      "base_elevation_m": -10.3,
+      "crest_elevation_m": -7.73,
+      "max_area_ha": 4.723,
+      "max_relative_volume_m3": 80968.7,
+      "vertical_rmse_m": 7.5,
+      "is_screening_proxy_only": true,
+      "caveat": "Relative storage screening proxy only (CartoDEM 30 m vertical RMSE ~\u00b17.5 m). Not survey-grade bathymetry.",
+      "curve": [
+        {
+          "elevation_m": -10.3,
+          "height_above_min_m": 0.0,
+          "area_m2": 1152.0,
+          "area_ha": 0.115,
+          "volume_m3": 0.0,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 576.0
+        },
+        {
+          "elevation_m": -10.07,
+          "height_above_min_m": 0.23,
+          "area_m2": 7488.0,
+          "area_ha": 0.749,
+          "volume_m3": 1010.4,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 4754.4
+        },
+        {
+          "elevation_m": -9.84,
+          "height_above_min_m": 0.47,
+          "area_m2": 17280.0,
+          "area_ha": 1.728,
+          "volume_m3": 3907.0,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 12547.0
+        },
+        {
+          "elevation_m": -9.6,
+          "height_above_min_m": 0.7,
+          "area_m2": 22464.0,
+          "area_ha": 2.246,
+          "volume_m3": 8554.9,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 24317.6
+        },
+        {
+          "elevation_m": -9.37,
+          "height_above_min_m": 0.94,
+          "area_m2": 30528.0,
+          "area_ha": 3.053,
+          "volume_m3": 14752.2,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 43313.5
+        },
+        {
+          "elevation_m": -9.13,
+          "height_above_min_m": 1.17,
+          "area_m2": 33984.0,
+          "area_ha": 3.398,
+          "volume_m3": 22296.7,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 62040.1
+        },
+        {
+          "elevation_m": -8.9,
+          "height_above_min_m": 1.4,
+          "area_m2": 38016.0,
+          "area_ha": 3.802,
+          "volume_m3": 30716.9,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 84067.3
+        },
+        {
+          "elevation_m": -8.67,
+          "height_above_min_m": 1.64,
+          "area_m2": 40320.0,
+          "area_ha": 4.032,
+          "volume_m3": 39878.1,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 105892.5
+        },
+        {
+          "elevation_m": -8.43,
+          "height_above_min_m": 1.87,
+          "area_m2": 42048.0,
+          "area_ha": 4.205,
+          "volume_m3": 49510.8,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 128189.2
+        },
+        {
+          "elevation_m": -8.2,
+          "height_above_min_m": 2.11,
+          "area_m2": 43776.0,
+          "area_ha": 4.378,
+          "volume_m3": 59547.7,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 141627.7
+        },
+        {
+          "elevation_m": -7.97,
+          "height_above_min_m": 2.34,
+          "area_m2": 46080.0,
+          "area_ha": 4.608,
+          "volume_m3": 70056.1,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 156456.1
+        },
+        {
+          "elevation_m": -7.73,
+          "height_above_min_m": 2.57,
+          "area_m2": 47232.0,
+          "area_ha": 4.723,
+          "volume_m3": 80968.7,
+          "volume_low_m3": 0.0,
+          "volume_high_m3": 169528.7
+        }
+      ]
+    }
+  ]
+}

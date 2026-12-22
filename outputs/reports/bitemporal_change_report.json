@@ -1,0 +1,54 @@
+{
+  "pixel_size_m": 24.0,
+  "total_pixels": 102400,
+  "valid_pixels": 101613,
+  "uncertain_pixels": 787,
+  "total_water_affected_ha": 5446.89,
+  "states": {
+    "land": {
+      "code": 0,
+      "pixels": 7049,
+      "area_ha": 406.02,
+      "share_of_valid_pct": 6.937,
+      "share_of_water_pct": 0.0
+    },
+    "permanent": {
+      "code": 1,
+      "pixels": 30834,
+      "area_ha": 1776.04,
+      "share_of_valid_pct": 30.345,
+      "share_of_water_pct": 32.61
+    },
+    "seasonal": {
+      "code": 2,
+      "pixels": 1748,
+      "area_ha": 100.68,
+      "share_of_valid_pct": 1.72,
+      "share_of_water_pct": 1.85
+    },
+    "drying_early": {
+      "code": 3,
+      "pixels": 1193,
+      "area_ha": 68.72,
+      "share_of_valid_pct": 1.174,
+      "share_of_water_pct": 1.26
+    },
+    "newly_observed": {
+      "code": 4,
+      "pixels": 60789,
+      "area_ha": 3501.45,
+      "share_of_valid_pct": 59.824,
+      "share_of_water_pct": 64.28
+    },
+    "uncertain": {
+      "code": 5,
+      "pixels": 787,
+      "area_ha": 45.33,
+      "share_of_valid_pct": 0.0,
+      "share_of_water_pct": 0.0
+    }
+  },
+  "t1_scene": "Vizianagaram LISS-3 P104 (2026-12-09)",
+  "t2_scene": "Vizianagaram LISS-3 (2026-12-14)",
+  "data_mode": "REAL_BITEMPORAL_LISS3"
+}

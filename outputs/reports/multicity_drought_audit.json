@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "data_mode": "REAL_SOVEREIGN_FREE_ISRO_LISS3_PLUS_CARTODEM",
+  "sensors": [
+    "ResourceSat-2A LISS-3 L2 (24 m, free)",
+    "CartoDEM 30 m (free)"
+  ],
+  "note": "Apples-to-apples ~30.7 x 30.7 km city-centered windows (coastal components >5,000 ha excluded). Drought-stress screening index weights low water area/km2 (45%), low pond density/km2 (30%), and low mean NDVI (25%).",
+  "cities": [
+    {
+      "city": "Bengaluru, KA",
+      "key": "bengaluru",
+      "expected_tier": "High Infra (Urban Lake Chain)",
+      "liss3_date": "2026-12-13",
+      "crs": "PROJCS[\"WGS 84 / UTM zone 43N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.25722293287,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",75],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32643\"]]",
+      "window_km2": 943.7,
+      "inland_water_ha": 20925.7,
+      "inland_water_pct": 22.174,
+      "bodies_ge_0p5ha": 3768,
+      "bodies_ge_5ha": 312,
+      "bodies_per_1000km2": 3992.8,
+      "water_ha_per_1000km2": 22173.9,
+      "mean_ndvi": 0.306,
+      "bare_or_dry_frac_ndvi_lt_0p2": 0.247,
+      "cartodem_elev_median_m": 804.8,
+      "cartodem_relief_p95_p05_m": 141.9,
+      "top_checkdam_catchment_ha": 355.74,
+      "n_siting_candidates": 15,
+      "largest_basin_eac_proxy": {
+        "max_area_ha": 2800.512,
+        "max_relative_volume_m3": 1075460468.4,
+        "base_elevation_m": 747.39,
+        "crest_elevation_m": 836.0,
+        "is_screening_proxy_only": true,
+        "vertical_rmse_m": 7.5
+      },
+      "drought_stress_index_0_100": 17.0
+    },
+    {
+      "city": "Vizianagaram, AP",
+      "key": "vizianagaram",
+      "expected_tier": "Mid Infra (Rural Tanks)",
+      "liss3_date": "2026-12-09",
+      "crs": "PROJCS[\"WGS 84 / UTM zone 44N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.25722293287,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",81],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32644\"]]",
+      "window_km2": 943.6,
+      "inland_water_ha": 4198.4,
+      "inland_water_pct": 4.449,
+      "bodies_ge_0p5ha": 1386,
+      "bodies_ge_5ha": 99,
+      "bodies_per_1000km2": 1468.8,
+      "water_ha_per_1000km2": 4449.2,
+      "mean_ndvi": 0.419,
+      "bare_or_dry_frac_ndvi_lt_0p2": 0.035,
+      "cartodem_elev_median_m": -16.7,
+      "cartodem_relief_p95_p05_m": 87.9,
+      "top_checkdam_catchment_ha": 369.56,
+      "n_siting_candidates": 15,
+      "largest_basin_eac_proxy": {
+        "max_area_ha": 225.446,
+        "max_relative_volume_m3": 17320728.1,
+        "base_elevation_m": -13.32,
+        "crest_elevation_m": 8.02,
+        "is_screening_proxy_only": true,
+        "vertical_rmse_m": 7.5
+      },
+      "drought_stress_index_0_100": 68.2
+    },
+    {
+      "city": "Anantapur, AP",
+      "key": "anantapur",
+      "expected_tier": "Struggling (Drought-Prone)",
+      "liss3_date": "2026-12-13",
+      "crs": "PROJCS[\"WGS 84 / UTM zone 44N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.25722293287,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",81],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32644\"]]",
+      "window_km2": 943.7,
+      "inland_water_ha": 7628.6,
+      "inland_water_pct": 8.084,
+      "bodies_ge_0p5ha": 683,
+      "bodies_ge_5ha": 81,
+      "bodies_per_1000km2": 723.7,
+      "water_ha_per_1000km2": 8083.6,
+      "mean_ndvi": 0.253,
+      "bare_or_dry_frac_ndvi_lt_0p2": 0.208,
+      "cartodem_elev_median_m": 279.8,
+      "cartodem_relief_p95_p05_m": 98.5,
+      "top_checkdam_catchment_ha": 201.83,
+      "n_siting_candidates": 15,
+      "largest_basin_eac_proxy": {
+        "max_area_ha": 1864.8,
+        "max_relative_volume_m3": 200746170.1,
+        "base_elevation_m": 250.95,
+        "crest_elevation_m": 274.41,
+        "is_screening_proxy_only": true,
+        "vertical_rmse_m": 7.5
+      },
+      "drought_stress_index_0_100": 90.8
+    }
+  ]
+}
