@@ -3,19 +3,12 @@
 from __future__ import annotations
 
 import numpy as np
-import torch
+import pytest
 
 from src.data.sar_opt_align import (
     build_fusion_tensor,
     simulate_cloud_dropout_mask,
     synthesize_proxy_sar_db,
-)
-from src.models.fusion_seg_net import FusionUNet, apply_stochastic_optical_dropout
-from src.models.seg_baselines import (
-    RandomForestWaterBaseline,
-    compute_seg_metrics,
-    predict_mndwi_otsu,
-    predict_sar_threshold,
 )
 
 
@@ -44,6 +37,14 @@ def test_cloud_dropout_mask_extremes() -> None:
 
 
 def test_baselines_and_metrics() -> None:
+    pytest.importorskip("sklearn")
+    from src.models.seg_baselines import (
+        RandomForestWaterBaseline,
+        compute_seg_metrics,
+        predict_mndwi_otsu,
+        predict_sar_threshold,
+    )
+
     rng = np.random.default_rng(0)
     gt = np.zeros((32, 32), dtype=bool)
     gt[8:24, 8:24] = True
@@ -61,6 +62,9 @@ def test_baselines_and_metrics() -> None:
 
 
 def test_fusion_unet_forward_and_dropout() -> None:
+    torch = pytest.importorskip("torch")
+    from src.models.fusion_seg_net import FusionUNet, apply_stochastic_optical_dropout
+
     torch.manual_seed(0)
     model = FusionUNet(in_channels=7, base_channels=8, num_classes=1)
     x = torch.randn(2, 7, 32, 32)
