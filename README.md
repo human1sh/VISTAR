@@ -1,7 +1,7 @@
 # VISTAR — Vision-based Irrigation & Surface Water Target Analysis in Remote Sensing
 
 [![CI](https://github.com/human1sh/VISTAR/actions/workflows/ci.yml/badge.svg)](https://github.com/human1sh/VISTAR/actions/workflows/ci.yml)
-[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/)
+[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/) [![Case Study](https://img.shields.io/badge/Case%20Study-human1sh.github.io-d4953a.svg)](https://human1sh.github.io/projects/vistar/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-ee4c2c.svg)](https://pytorch.org/)
 [![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-FP32%20%2B%20Guardrails-005ced.svg)](https://onnxruntime.ai/)
 [![Tests](https://img.shields.io/badge/pytest-22%20passed-brightgreen.svg)](tests/)
