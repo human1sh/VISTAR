@@ -1,0 +1,311 @@
+{
+  "schema_version": "2.1",
+  "data_mode": "REAL_SOVEREIGN_FREE_ISRO_LISS3_EOS04_CARTODEM",
+  "label_source": "esa_worldcover_10m_plus_mndwi_ndvi",
+  "chip_size": 224,
+  "min_valid_frac": 0.95,
+  "total_chips": 1053,
+  "wavelength_metadata": {
+    "liss3_wavelengths_um": [
+      0.555,
+      0.65,
+      0.815,
+      1.625
+    ],
+    "eos04_freq_ghz": 5.405,
+    "eos04_dofa_wavelength_token": 3.75,
+    "channel_names": [
+      "G",
+      "R",
+      "NIR",
+      "SWIR",
+      "HH_dB",
+      "HV_dB",
+      "m_opt",
+      "dem_elev",
+      "dem_slope"
+    ],
+    "macro_lulc_names": {
+      "0": "nodata",
+      "1": "tree",
+      "2": "shrub_grass_barren",
+      "3": "cropland",
+      "4": "builtup",
+      "5": "water_wetland"
+    }
+  },
+  "cities": {
+    "anantapur": {
+      "city": "anantapur",
+      "crs": "PROJCS[\"WGS 84 / UTM zone 44N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.25722293287,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",81],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32644\"]]",
+      "pixel_size_m": 24.0,
+      "scene_shape": [
+        7081,
+        7792
+      ],
+      "chip_size": 224,
+      "total_candidate_windows": 1054,
+      "prefilter_skipped": 825,
+      "kept": 220,
+      "rejected": 834,
+      "rejection_reasons": {
+        "low_valid_fraction": 6,
+        "prefilter_low_overlap": 825,
+        "sar_nonfinite_or_out_of_range": 3
+      },
+      "water_chips": 107,
+      "water_px_frac": 0.07443865826586878,
+      "has_worldcover": true,
+      "sensor_stats": {
+        "valid_fraction_mean": 0.9996902720605287,
+        "opt_g_median_mean": 126.42272727272727,
+        "hh_db_mean": -8.827294360507619,
+        "hv_db_mean": -16.660382474552502,
+        "elev_m_median_mean": 332.80540646639736,
+        "slope_deg_mean": 3.402594618634744
+      },
+      "lulc_class_fracs": {
+        "tree": 0.047442928833567835,
+        "shrub_grass_barren": 0.3058830021945029,
+        "cropland": 0.6090971147955094,
+        "builtup": 0.020971879244616888,
+        "water_wetland": 0.016605074931802948
+      }
+    },
+    "bengaluru": {
+      "city": "bengaluru",
+      "crs": "PROJCS[\"WGS 84 / UTM zone 43N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.25722293287,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",75],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32643\"]]",
+      "pixel_size_m": 24.0,
+      "scene_shape": [
+        7265,
+        7616
+      ],
+      "chip_size": 224,
+      "total_candidate_windows": 1088,
+      "prefilter_skipped": 892,
+      "kept": 189,
+      "rejected": 899,
+      "rejection_reasons": {
+        "low_valid_fraction": 2,
+        "prefilter_low_overlap": 892,
+        "sar_nonfinite_or_out_of_range": 5
+      },
+      "water_chips": 99,
+      "water_px_frac": 0.01045938846720627,
+      "has_worldcover": true,
+      "sensor_stats": {
+        "valid_fraction_mean": 0.9997263600380627,
+        "opt_g_median_mean": 80.16402116402116,
+        "hh_db_mean": -6.938079136389273,
+        "hv_db_mean": -14.71432430025131,
+        "elev_m_median_mean": 675.5088347581328,
+        "slope_deg_mean": 4.501756404442762
+      },
+      "lulc_class_fracs": {
+        "tree": 0.3166722728111276,
+        "shrub_grass_barren": 0.3540471669246126,
+        "cropland": 0.2762411597746952,
+        "builtup": 0.04607491306784363,
+        "water_wetland": 0.006964487421720978
+      }
+    },
+    "vizianagaram": {
+      "city": "vizianagaram",
+      "crs": "PROJCS[\"WGS 84 / UTM zone 44N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.25722293287,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",81],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32644\"]]",
+      "pixel_size_m": 24.0,
+      "scene_shape": [
+        7243,
+        7630
+      ],
+      "chip_size": 224,
+      "total_candidate_windows": 1088,
+      "prefilter_skipped": 940,
+      "kept": 139,
+      "rejected": 949,
+      "rejection_reasons": {
+        "low_valid_fraction": 8,
+        "prefilter_low_overlap": 940,
+        "sar_nonfinite_or_out_of_range": 1
+      },
+      "water_chips": 133,
+      "water_px_frac": 0.03243199097939994,
+      "has_worldcover": true,
+      "sensor_stats": {
+        "valid_fraction_mean": 0.9989533245852299,
+        "opt_g_median_mean": 78.17985611510791,
+        "hh_db_mean": -7.0212525738229,
+        "hv_db_mean": -14.781915088351681,
+        "elev_m_median_mean": 14.789196172635332,
+        "slope_deg_mean": 2.5220970393513604
+      },
+      "lulc_class_fracs": {
+        "tree": 0.3422791540431659,
+        "shrub_grass_barren": 0.10361762691390643,
+        "cropland": 0.5158035608175723,
+        "builtup": 0.024231667289588706,
+        "water_wetland": 0.01406799093576669
+      }
+    },
+    "patna": {
+      "city": "patna",
+      "crs": "PROJCS[\"WGS 84 / UTM zone 45N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.25722293287,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",87],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32645\"]]",
+      "pixel_size_m": 24.0,
+      "scene_shape": [
+        7054,
+        7797
+      ],
+      "chip_size": 224,
+      "total_candidate_windows": 1054,
+      "prefilter_skipped": 880,
+      "kept": 169,
+      "rejected": 885,
+      "rejection_reasons": {
+        "low_valid_fraction": 4,
+        "prefilter_low_overlap": 880,
+        "sar_nonfinite_or_out_of_range": 1
+      },
+      "water_chips": 169,
+      "water_px_frac": 0.2967989421610556,
+      "has_worldcover": true,
+      "sensor_stats": {
+        "valid_fraction_mean": 0.9993976233244778,
+        "opt_g_median_mean": 85.88165680473372,
+        "hh_db_mean": -7.226529194758489,
+        "hv_db_mean": -16.26433454321686,
+        "elev_m_median_mean": -12.052738184406913,
+        "slope_deg_mean": 0.747302864959254
+      },
+      "lulc_class_fracs": {
+        "tree": 0.09298381665006025,
+        "shrub_grass_barren": 0.0392145456158825,
+        "cropland": 0.7834455662756489,
+        "builtup": 0.04372529982408684,
+        "water_wetland": 0.04063077163432152
+      }
+    },
+    "jaipur": {
+      "city": "jaipur",
+      "crs": "PROJCS[\"WGS 84 / UTM zone 43N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.25722293287,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",75],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32643\"]]",
+      "pixel_size_m": 24.0,
+      "scene_shape": [
+        7143,
+        7716
+      ],
+      "chip_size": 224,
+      "total_candidate_windows": 1054,
+      "prefilter_skipped": 711,
+      "kept": 336,
+      "rejected": 718,
+      "rejection_reasons": {
+        "low_valid_fraction": 3,
+        "prefilter_low_overlap": 711,
+        "sar_nonfinite_or_out_of_range": 4
+      },
+      "water_chips": 334,
+      "water_px_frac": 0.07973873665487499,
+      "has_worldcover": true,
+      "sensor_stats": {
+        "valid_fraction_mean": 0.9998287575353801,
+        "opt_g_median_mean": 100.93154761904762,
+        "hh_db_mean": -8.286611430480011,
+        "hv_db_mean": -16.66317349956149,
+        "elev_m_median_mean": 285.25050208682103,
+        "slope_deg_mean": 0.872248408251575
+      },
+      "lulc_class_fracs": {
+        "tree": 0.020123100934258863,
+        "shrub_grass_barren": 0.21075839589222964,
+        "cropland": 0.7140815254924153,
+        "builtup": 0.047077081027932136,
+        "water_wetland": 0.007959896653164059
+      }
+    }
+  },
+  "loco_verification": {
+    "leakage_verified": true,
+    "min_intercity_km_observed": 135.128,
+    "num_folds": 5,
+    "fold_counts": {
+      "test_anantapur": {
+        "train": 717,
+        "val": 116,
+        "test": 220
+      },
+      "test_bengaluru": {
+        "train": 745,
+        "val": 119,
+        "test": 189
+      },
+      "test_jaipur": {
+        "train": 610,
+        "val": 107,
+        "test": 336
+      },
+      "test_patna": {
+        "train": 760,
+        "val": 124,
+        "test": 169
+      },
+      "test_vizianagaram": {
+        "train": 786,
+        "val": 128,
+        "test": 139
+      }
+    }
+  },
+  "fold_counts": {
+    "test_anantapur": {
+      "train": 717,
+      "val": 116,
+      "test": 220
+    },
+    "test_bengaluru": {
+      "train": 745,
+      "val": 119,
+      "test": 189
+    },
+    "test_jaipur": {
+      "train": 610,
+      "val": 107,
+      "test": 336
+    },
+    "test_patna": {
+      "train": 760,
+      "val": 124,
+      "test": 169
+    },
+    "test_vizianagaram": {
+      "train": 786,
+      "val": 128,
+      "test": 139
+    }
+  },
+  "fold_label_subset_counts": {
+    "test_anantapur": {
+      "10%": 72,
+      "50%": 358,
+      "100%": 717
+    },
+    "test_bengaluru": {
+      "10%": 75,
+      "50%": 373,
+      "100%": 745
+    },
+    "test_jaipur": {
+      "10%": 61,
+      "50%": 305,
+      "100%": 610
+    },
+    "test_patna": {
+      "10%": 77,
+      "50%": 380,
+      "100%": 760
+    },
+    "test_vizianagaram": {
+      "10%": 79,
+      "50%": 393,
+      "100%": 786
+    }
+  },
+  "manifest_path": "data/processed/v21_geofm_chips/manifest.json"
+}

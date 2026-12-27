@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vistar"
-version = "1.0.0"
-description = "Vision-based Irrigation & Surface Water Target Analysis in Remote Sensing (ISRO Cartosat-3 MX)"
+version = "2.2.0"
+description = "Sovereign ISRO Multi-Sensor EO, Wavelength-Dynamic DOFA GeoFM + LoRA, and Cartosat-3 Geometric QA"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
@@ -15,12 +15,19 @@ authors = [
 keywords = [
     "earth-observation",
     "remote-sensing",
+    "geospatial-foundation-model",
+    "dofa",
+    "lora",
+    "liss-3",
+    "liss-4",
+    "eos-04",
     "cartosat-3",
     "isro",
     "computer-vision",
     "yolov8",
     "onnx",
     "ndwi",
+    "lulc",
     "water-audit",
 ]
 

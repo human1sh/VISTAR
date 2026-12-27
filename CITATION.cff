@@ -8,10 +8,15 @@ authors:
     orcid: "https://orcid.org/0000-0001-9477-1057"
 repository-code: "https://github.com/human1sh/VISTAR"
 license: MIT
-version: "2.0.0"
+version: "2.2.0"
 keywords:
   - Earth Observation
+  - Geospatial Foundation Models
+  - DOFA
+  - LoRA
+  - Multi-Class LULC
   - ISRO ResourceSat-2A LISS-3
+  - ISRO ResourceSat-2A LISS-4
   - ISRO EOS-04 SAR
   - CartoDEM
   - ISRO Cartosat-3

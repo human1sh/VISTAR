@@ -4,11 +4,11 @@
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/) [![Case Study](https://img.shields.io/badge/Case%20Study-human1sh.github.io-d4953a.svg)](https://human1sh.github.io/projects/vistar/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-CPU%20%7C%20CUDA-ee4c2c.svg)](https://pytorch.org/)
 [![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-FP32%20%2B%20Guardrails-005ced.svg)](https://onnxruntime.ai/)
-[![Tests](https://img.shields.io/badge/pytest-22%20passed-brightgreen.svg)](tests/)
-[![Version](https://img.shields.io/badge/release-v2.0.0-023e8a.svg)](CITATION.cff)
+[![Tests](https://img.shields.io/badge/pytest-41%20passed-brightgreen.svg)](tests/)
+[![Version](https://img.shields.io/badge/release-v2.2.0-023e8a.svg)](CITATION.cff)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**VISTAR v2.0** is a reproducible Earth Observation (EO) computer vision and spectral-hydrology pipeline for **planning, quantifying, and monitoring village ponds and irrigation tanks** on **100% free ISRO satellite data** (`ResourceSat-2A LISS-3`, optional `EOS-04` SAR & `CartoDEM 30 m`), anchored to our **high-resolution `Cartosat-3 MX` (`1.1 m`, 4-band) reference benchmark** over Vizianagaram, Andhra Pradesh.
+**VISTAR v2.2** is an end-to-end Earth Observation (EO) computer vision, multi-sensor fusion, and applied Geospatial Foundation Model (GeoFM) pipeline built on **100% free sovereign ISRO satellite data** (`ResourceSat-2A LISS-3` 24 m + `LISS-4` 5 m + `EOS-04 MRS` 18 m C-band SAR + `CartoDEM` 30 m) across **5 contrasting Indian biomes** (`1,053` chips, 5-class LULC + monsoon water), anchored to our preserved **`Cartosat-3 MX` (`1.1 m`) Reference Geometric-QA Case Study** (`56 m` RPC registration fix over Vizianagaram).
 
 - **Plain-Language Stakeholder Report:** [outputs/reports/REPORT_SIMPLE.md](outputs/reports/REPORT_SIMPLE.md) *(for district planners, MGNREGA / Mission Amrit Sarovar teams)*
 - **Technical EO & Ablation Report:** [outputs/reports/REPORT_TECHNICAL.md](outputs/reports/REPORT_TECHNICAL.md) *(for remote-sensing & applied ML reviewers)*
@@ -19,13 +19,76 @@
 
 | | |
 |---|---|
-| **Question** | Can sub-metre Cartosat-3 imagery be used to audit small water assets at scale once geolocation error is removed? |
-| **Approach** | 2D FFT cross-correlation co-registration (fixes a ~56 m RPC offset vs OSM), leak-free spatial splits, YOLOv8n on false-colour tiles with EO-safe augmentation, polygon-exact audit of 281 ponds. |
-| **Baselines & validation** | Zero-training 4-band NDWI/NDVI baseline; off-the-shelf YOLOv8n trained without the fixes; 37 test tiles, 44 ponds. |
-| **Headline result** | AP@50 0.1058 → 0.3834 (3.6×; 95% tile-bootstrap CI `[0.2588–0.5497]`) after diagnosing the 56 m shift and disabling hue/saturation augmentation; 1.62× the classical spectral baseline on AP@50. Spectral audit shows **14/18 (77.8%)** default unmatched boxes contain ≥25% real open water (unmapped ponds missing from OSM), lifting adjusted precision `0.4706 → 0.8824`. |
-| **Limitations** | Small test set (44 ponds), so confidence intervals are wide. One district (Vizianagaram) and one acquisition date (30-Oct-2020). Sub-5 m `Cartosat-3 MX` imagery is priced/restricted for non-government users on Bhoonidhi (unlike open `LISS-3`/`EOS-04`). The audit's water-level logic relies on spectral indices. |
-| **Open questions** | Multi-date and multi-district validation, confidence intervals, a larger labelled set. |
-| **Reproduce** | See Quickstart below (unit tests run without raw data). |
+| **Primary Pipeline (`v2.2`, Free ISRO)** | Can a wavelength-conditioned GeoFM (`DOFA + LoRA`) with multi-layer ViT taps & gated `CartoDEM` transfer zero-shot across **5 unseen Indian biomes** (`1,053` `LISS-3 + EOS-04 + CartoDEM` chips), survive **100% monsoon cloud blackout**, and transfer zero-shot onto **3-band `5.0 m` `LISS-4`** (no SWIR)? |
+| **Headline `v2.2` Results** | Across 5-fold Leave-One-City-Out (`LOCO`, `≥135 km` separation, `leakage_verified=true`): **zero-shot cross-sensor `5.0 m` 3-band Bengaluru `LISS-4`** jumps to **`mIoU 0.3947` (`DOFA Probe`, `ECE 0.0764`)** and **`0.3804` (`DOFA + LoRA`, urban water `IoU 0.749`, `builtup 0.270`, `cropland 0.456`)** — where fixed-channel `U-Net`/`RF` cannot run. Under **100% monsoon cloud blackout (`m_opt == 0`)**, all neural models retain **`0.293–0.302` LULC mIoU** and **`0.344–0.358` occluded water IoU**. Symmetric modality dropout + dynamic 2/4/6-ch training cured `liss3_only` (`0.0535 → 0.2694`, `5×` gain) and lifted 9-ch `FusionUNet` to **`0.3083` 5-city LOCO mIoU (`+4.57 pts`, `0.3495` on Bengaluru beating `RF`)**. |
+| **Honest `v2.2` Findings** | On clear-sky `24 m` optical bands, tabular `RandomForest` (`mIoU 0.3271`, `0.3261` at 10% labels) still edges out neural models overall (`FusionUNet 0.3083`, `DOFA + LoRA 0.2881` best calibration `ECE 0.1220`, `DOFA Probe 0.2726`), though `RF` collapses on Bengaluru water (`0.071` IoU vs `0.377–0.426` neural) and cannot execute on 3-band `5 m LISS-4`. Inverse-frequency class weighting boosted Bengaluru/Jaipur/Vizianagaram sharply while softening arid Anantapur (`0.2227` vs `0.3210` unweighted). |
+| **Reference Case Study (`Cartosat-3`)** | 2D FFT cross-correlation fixes a `56 m` RPC geolocation shift (`AP@50 0.1058 → 0.3834`, `3.6×`, 95% CI `[0.2588–0.5497]`; `14/18` unmatched boxes contain `≥25%` real unmapped water, lifting adjusted precision `0.4706 → 0.8824`); `ONNX FP32` sustains `555.7 km²/min` on CPU (`281` audited ponds). |
+| **Reproduce** | `pytest -q` (`41/41` offline CPU tests, zero raw data needed); `python scripts/build_v21_geofm_dataset.py --include-liss4`; Colab T4 notebook [notebooks/vistar_v21_dofa_colab_t4.ipynb](notebooks/vistar_v21_dofa_colab_t4.ipynb). |
+
+---
+
+## 0. Primary Pipeline (`VISTAR v2.2`): 5-City Free ISRO Multi-Sensor GeoFM (`DOFA + LoRA`) & Zero-Shot `LISS-4`
+
+Every benchmark number below traces directly to tracked JSON artifacts ([outputs/reports/vistar_v21_dataset_qa.json](outputs/reports/vistar_v21_dataset_qa.json) and [outputs/reports/dofa_geofm_eval.json](outputs/reports/dofa_geofm_eval.json)) built from **100% free ISRO Bhoonidhi archives** (`ResourceSat-2A LISS-3` 24 m + `EOS-04 MRS` 18 m C-band SAR calibrated from `product.xml` `K_dB = 67.14` + `CartoDEM` 30 m elevation/slope) aligned to independent 10 m **ESA WorldCover 2021** 5-class macro-LULC (`Tree/Parks`, `Shrub/Grass/Barren`, `Cropland`, `Built-up`, `Water/Wetland`).
+
+### 0a. Leak-Free 5-Biome Indian Dataset & Sensor-Physics QA (`1,053` Chips + `120` `LISS-4` Chips)
+- **Strict Geographic `5-Fold LOCO` (`src/data/geofm_dataset.py`):** Non-overlapping `224×224` (`5.38 km × 5.38 km`) chips across 5 contrasting agro-climatic zones (`min_intercity_km = 135.1 km`, indivisible `3×3` intra-city UTM `train`/`val` blocks, strictly nested `10% ⊆ 50% ⊆ 100%` label subsets, 8 automated leakage assertions in `verify_loco_splits`).
+- **Sensor-Physics QA Caught on Real Scenes:** Replaced per-chip percentile stretching with fixed physical scaling + train-fold-only channel z-scoring (`fit_channel_stats`), masked CartoDEM coastal voids (`-498 m` in Vizianagaram) while preserving Patna's real `-12 m` EGM96 ellipsoidal terrain, rejected `14` saturated EOS-04 urban corner-reflector chips (`> +25 dB`), and screened Bhoonidhi thumbnails to swap a `97.2%` cloud-covered Bengaluru `LISS-4` pass for clear-sky `RAF09FEB2025` (`0.03%` cloud, `5.0 m` GSD).
+
+| Biome / City (CRS) | Chips (`224×224`) | Tree/Parks | Vacant/Shrub/Barren | Cropland | Built-Up | Water/Wetland |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Anantapur** (`EPSG:32644`, semi-arid Deccan) | `220` | `4.7%` | `30.6%` | `60.9%` | `2.1%` | `1.7%` |
+| **Bengaluru** (`EPSG:32643`, Southern metro) | `189` | `31.7%` | `35.4%` | `27.6%` | `4.6%` | `0.7%` |
+| **Jaipur** (`EPSG:32643`, arid Rajasthan) | `336` | `2.0%` | `21.1%` | `71.4%` | `4.7%` | `0.8%` |
+| **Patna** (`EPSG:32645`, Indo-Gangetic plain) | `169` | `9.3%` | `3.9%` | `78.3%` | `4.4%` | `4.1%` |
+| **Vizianagaram** (`EPSG:32644`, humid coastal) | `139` | `34.2%` | `10.4%` | `51.6%` | `2.4%` | `1.4%` |
+| **Bengaluru `LISS-4`** (`5.0 m`, 3-band zero-shot) | `120` | `21.7%` | `37.8%` | `36.7%` | `2.5%` | `1.3%` |
+
+### 0b. 5-City Zero-Shot LOCO Comparison (`v2.2`: Balanced CE+Dice, Multi-Layer ViT Taps, D4+Multi-Scale Aug, FP16 AMP)
+Pure-PyTorch `DOFASegmenter` (`src/models/dofa_geofm.py`, 100% key parity with official `earthflow/DOFA` `DOFA_ViT_base_e100.pth`, `blocks [2, 5, 8, 11]` multi-layer taps, learned sigmoid-gated `CartoDEM` fusion, `18` epochs FP16 AMP on Colab T4 with symmetric modality dropout & 2/4/6-ch dynamic wavelength training):
+
+| Model | Anantapur | Bengaluru | Jaipur | Patna | Vizianagaram | **Mean `mIoU`** | **Mean `mF1`** | **Mean `ECE`** |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `RandomForest` (9-ch, balanced) | `0.2550` | `0.3263` | `0.2877` | `0.3808` | `0.3856` | **`0.3271`** | **`0.4598`** | `0.1246` |
+| **`FusionUNet` (9-ch, `<150K` edge)** | `0.2390` | **`0.3495`** | `0.2403` | **`0.3661`** | `0.3466` | **`0.3083`** | **`0.4398`** | `0.1418` |
+| `DOFA` Frozen Probe (`3.1%` trainable) | `0.1916` | `0.3303` | `0.2458` | `0.2675` | `0.3281` | `0.2726` | `0.4016` | `0.1378` |
+| **`DOFA + LoRA r=8` (`3.5%` trainable)** | `0.2227` | **`0.3384`** | **`0.2630`** | `0.2907` | `0.3256` | `0.2881` | `0.4199` | **`0.1220`** |
+
+### 0c. Monsoon Cloud Blackout, Modality Ablation, Label Efficiency & Zero-Shot `5.0 m` `LISS-4`
+- **Zero-Shot Cross-Sensor Transfer (`24 m` 4-band `LISS-3` → `5.0 m` 3-band Bengaluru `LISS-4`, NO SWIR, unseen city & unseen sensor):**
+  - **`DOFA Frozen Probe`:** **`mIoU = 0.3947`** (`mF1 = 0.5323`, chip 95% CI `[0.2488, 0.2743]`, **`ECE = 0.0764`**, **`water_wetland = 0.741`**, `cropland = 0.468`, `scrub/barren = 0.405`, `builtup = 0.250`, `tree = 0.108` rescued from `0.000`).
+  - **`DOFA + LoRA`:** **`mIoU = 0.3804`** (`mF1 = 0.5125`, **`water_wetland = 0.749`**, `cropland = 0.456`, `builtup = 0.270`, `tree = 0.067`) — while fixed-channel `FusionUNet` and `RandomForest` cannot execute on 3-band `LISS-4` without retraining.
+- **100% Monsoon Cloud Blackout (`m_opt == 0`, strictly occluded pixels across all 5 cities):**
+  - **`DOFA + LoRA`:** **`0.2926` LULC mIoU** (`101.6%` of clear sky!) & **`0.3440` occluded WorldCover water IoU** (`0.1740` MNDWI water).
+  - **`FusionUNet` (edge model):** **`0.3025` LULC mIoU** & **`0.3579` occluded WorldCover water IoU** (`0.1661` MNDWI).
+  - **`DOFA Frozen Probe`:** **`0.2674` LULC mIoU** & **`0.3498` occluded WorldCover water IoU** (**`0.1788` MNDWI**, #1).
+- **Modality Ablation (`DOFA + LoRA` — symmetric dropout eliminated the `v2.1` `liss3_only` collapse `0.0535 → 0.2694`, `5×` gain):**
+  - `liss3_only`: `0.2694` · `eos04_only`: `0.2636` · `liss3_eos04`: `0.2625` · **`liss3_eos04_dem`: `0.2881`** (`+2.56 pts` from gated `CartoDEM`).
+- **Label Efficiency (`10% / 50% / 100%` chips):** `RF` `0.326 / 0.316 / 0.327` · `FusionUNet` **`0.289 / 0.293 / 0.308`** *(jumped `+12.7 pts` at `10%` via D4/multiscale aug + balanced loss!)* · `DOFA Probe` `0.229 / 0.283 / 0.273` · `DOFA + LoRA` `0.201 / 0.299 / 0.288` *(peaks at `50%` labels among all neural models!)*.
+
+| 5-City LOCO mIoU (95% CI) & Calibration ECE | Label Efficiency & Monsoon Cloud Continuity |
+| :---: | :---: |
+| ![VISTAR v2.2 LOCO & Calibration](outputs/figures/22_dofa_loco_lulc.png) | ![VISTAR v2.2 Cloud & Label Ablations](outputs/figures/23_dofa_cloud_and_label_ablation.png) |
+
+![Qualitative 24m Clear vs 100% Cloud & 5m LISS-4 Zero-Shot](outputs/figures/24_dofa_qualitative_and_liss4.png)
+
+```bash
+# 1. Run all 41 offline CPU unit tests (zero raw satellite data required)
+pytest -q
+
+# 2. Stream ESA WorldCover 10 m COGs & build the leak-free 5-city + LISS-4 chip dataset
+python scripts/fetch_worldcover_cog.py --cities anantapur bengaluru vizianagaram patna jaipur
+python scripts/build_v21_geofm_dataset.py --include-liss4
+
+# 3. Run full v2.2 DOFA + LoRA LOCO benchmark on GPU (see notebooks/vistar_v21_dofa_colab_t4.ipynb)
+python scripts/run_v21_geofm_benchmark.py --device cuda --dofa-preset vit_base --dofa-ckpt weights/DOFA_ViT_base_e100.pth --epochs 18 --batch-size 16
+```
+
+---
+
+## Reference Case Study (`v1.0/v2.0`): `Cartosat-3 MX` (`1.1 m`) Geometric QA & Pond Audit
+
+> **Note on data access:** Sub-5 m `Cartosat-3 MX` imagery is priced/restricted for non-government users on Bhoonidhi; the sections below preserve our complete `1.1 m` Vizianagaram geometric-registration (`56 m` RPC fix), ONNX CPU deployment, and 281-basin audit case study alongside the 100% free ISRO pipeline above.
 
 ---
 
