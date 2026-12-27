@@ -51,3 +51,13 @@ Thumbs.db
 .idea/
 *.swp
 *.log
+
+# Local planning & workflow notes
+
+HANDOFF.md
+
+SPEC*.md
+
+Story.md
+
+AUDIT_NOTES.md
