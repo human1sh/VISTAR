@@ -81,6 +81,13 @@ On the actual `512×512` PV-panel row crop (`outputs/reports/phase_b_pansharpen_
 
 ![Kurnool Solar Park QNR vs Blind IQA](outputs/figures/v3_06_kurnool_solar_biqa.png)
 
+### Downstream Showcase — Kurnool Ultra Mega Solar Park PV-Array Audit
+Full-scene level-0 scan (`12.21×12.22 km`, [`run_solar_audit.py`](scripts/run_solar_audit.py), [`kurnool_solar_audit.json`](outputs/reports/kurnool_solar_audit.json)):
+- **PV Footprint & Geometry:** **`~1,508 ha` (`3,725 ac`)** detected (`71/485` cells; published park `~2,400 ha`), row pitch **`6.40 m`** (`6.54 m` hero block, `SNR=458×`), orientation **`+0.0°` (due E–W)**, shadow height **`1.39 m`** (`+3.22°` tilt parallax `0.078 m`), structural gaps **`12.0%`**.
+- **Resolution-Impact Proof (`84 m` transect, `~12.9` expected rows):** `LR 1.60 m` `11` rows (`85.6%`, mod. **`0.163`**) vs **`MTF-GLP 0.60 m`** `12` rows (`93.4%`, mod. **`0.360`**, `2.2×` sharper) vs **`NRSC 0.60 m`** `12` rows (`93.4%`, mod. **`0.307`**). *(Scope boundary: electrical faults/hotspots require Thermal IR or SCADA.)*
+
+![Kurnool Solar Park Asset Audit](outputs/figures/v3_15_kurnool_solar_asset_audit.png)
+
 ---
 
 ## Quickstart & Repo Map

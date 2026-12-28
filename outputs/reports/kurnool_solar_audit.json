@@ -1,0 +1,146 @@
+{
+  "scene": "Cartosat-2E MERGED (247677521/247677522, Kurnool Ultra Mega Solar Park)",
+  "public_reference_note": "Published Kurnool Ultra Mega Solar Park capacity is ~1,000 MW over ~5,932 acres (~2,400 ha); part of the park may extend beyond this single 12.2x12.2 km satellite tile.",
+  "scope_boundary": "Optical 0.60 m imagery resolves geometry, row spacing, shadow height, and structural gaps (roads/inverter pads). Electrical faults / hotspots require Thermal IR or SCADA logs.",
+  "full_scene_scan": {
+    "scene_shape_px": [
+      20357,
+      20362
+    ],
+    "scene_extent_km": [
+      12.21,
+      12.22
+    ],
+    "grid_step_px": 768,
+    "grid_win_px": 192,
+    "cell_area_ha": 21.233663999999994,
+    "n_valid_cells": 485,
+    "n_pv_cells": 71,
+    "valid_scene_area_ha": 10298.327039999996,
+    "estimated_pv_footprint_ha": 1507.5901439999996,
+    "estimated_pv_footprint_acres": 3725.330625331199,
+    "pv_scene_share_pct": 14.639175257731958,
+    "pitch_m_p50": 6.4,
+    "pitch_m_iqr": [
+      6.063157894736842,
+      6.588235294117647
+    ],
+    "orientation_deg_p50": 0.0,
+    "top_tile": {
+      "r": 7680,
+      "c": 4608,
+      "pitch_m": 6.4,
+      "orientation_deg": 0.0,
+      "fft_snr": 250.1548007227896,
+      "veg_frac": 0.0
+    },
+    "n_tiles_found": 71
+  },
+  "hero_block_rc": [
+    7054,
+    4749,
+    512,
+    512
+  ],
+  "row_geometry": {
+    "pitch_m": 6.536170212765956,
+    "orientation_deg": 0.0,
+    "nyquist_limit_lr_1p6m": 3.2,
+    "nyquist_limit_hr_0p6m": 1.2,
+    "px_per_row_lr": 4.085106382978722,
+    "px_per_row_hr": 10.893617021276594,
+    "structural_gap_share_pct": 11.986923217773438
+  },
+  "resolution_impact_proof": {
+    "transect_span_m": 84.0,
+    "expected_rows_from_fft": 12.851562500000002,
+    "lr_1p6m_bicubic": {
+      "pitch_m": 6.536170212765956,
+      "orientation_deg": 0.0,
+      "fft_snr": 1260.5017960515968,
+      "fy_peak": 0.15299479166666669,
+      "fx_peak": 0.0,
+      "n_peaks": 11,
+      "n_troughs": 12,
+      "peaks_idx": [
+        8,
+        18,
+        30,
+        40,
+        52,
+        62,
+        73,
+        84,
+        95,
+        115,
+        129
+      ],
+      "modulation_depth": 0.16284077493915333,
+      "p90_minus_p10_dn": 46.90864486694335,
+      "row_recall_pct": 85.59270516717324
+    },
+    "mtf_glp_0p6m": {
+      "pitch_m": 6.536170212765956,
+      "orientation_deg": 0.0,
+      "fft_snr": 493.83887799858405,
+      "fy_peak": -0.15299479166666669,
+      "fx_peak": 0.0,
+      "n_peaks": 12,
+      "n_troughs": 13,
+      "peaks_idx": [
+        7,
+        18,
+        28,
+        41,
+        50,
+        62,
+        72,
+        83,
+        93,
+        104,
+        115,
+        128
+      ],
+      "modulation_depth": 0.36017223992818814,
+      "p90_minus_p10_dn": 97.00753784179688,
+      "row_recall_pct": 93.3738601823708
+    },
+    "nrsc_merged_0p6m": {
+      "pitch_m": 6.536170212765956,
+      "orientation_deg": 0.0,
+      "fft_snr": 457.8697302154065,
+      "fy_peak": -0.15299479166666669,
+      "fx_peak": 0.0,
+      "n_peaks": 12,
+      "n_troughs": 13,
+      "peaks_idx": [
+        7,
+        18,
+        28,
+        40,
+        50,
+        62,
+        72,
+        83,
+        93,
+        104,
+        115,
+        128
+      ],
+      "modulation_depth": 0.3068223276176578,
+      "p90_minus_p10_dn": 84.10000000000002,
+      "row_recall_pct": 93.3738601823708
+    }
+  },
+  "shadow_and_parallax": {
+    "n_runs": 4774,
+    "shadow_az_deg": 316.03999999999996,
+    "shadow_threshold": 98.0,
+    "p50_shadow_m": 1.7999999999999998,
+    "p90_shadow_m": 1.7999999999999998,
+    "p50_height_m": 1.3896932323668971,
+    "p90_height_m": 1.3896932323668971,
+    "tilt_deg": 3.22,
+    "relief_parallax_m_at_p50_height": 0.07818253422676198
+  }
+}
