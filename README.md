@@ -5,7 +5,7 @@ Single-purpose **Sensor-Physics + AI/ML** pipeline built strictly on **3 real IS
 - **Cartosat-2E `PAN+MX`** (`205132211` / `205132611`, Bhubaneswar, `16-May-2020`, `0.60 m` / `1.60 m`, ratio **`2.67:1`**, `Tilt=-8.87°`, `SunEl=57.79°`, `TDI=24/15`, `OnBoardNUC=False`, `DEMSource=CDEM10/ASTER30`)
 - **Cartosat-2E `MERGED`** (`247677521/247677522`, Kurnool Solar Park, `06-Jan-2022`, `0.60 m`, `Tilt=+3.22°`, `SunEl=37.67°`, `DEMSource=SRTM90`, `IMPROVED_MSM_REF`)
 
-*(Legacy v2.x 5-city GeoFM / `LISS-3` / `EOS-04` / `DOFA+LoRA` files are archived in `legacy_bhoomi_archive/`; raw `.tif` data is gitignored.)*
+*(Legacy v2.x `BHOOMI`/GeoFM files live in `../C2_BHOOMI/`; legacy v1.x pond-audit files live in `../C1_VISTAR_v1_pond_archive/`; raw `.tif` data is gitignored.)*
 
 ## ISRO Hackathon & Domain Framing
 - **`BAH 2025 PS12` core:** Optical MTF/noise degradation modeling, sub-pixel fusion, and blind evaluation *(honest note: `PAN+MX` pansharpening rather than dual-LR MISR)*.
@@ -31,7 +31,7 @@ Measured directly on full-resolution level-0 windows ([`phase_a_sensor_forensics
 | **Quadrant `PAN↔MX` Boresight** | **`2.00 MX px`** (`2.20 m`, `DEM=False`) | **`0.11 MX px`** (`0.18 m`, `ORTHO`) | — |
 | **Band-to-Band Shift (`B1..B4` vs `B3`)** | `< 0.05 MX px` (`< 5.5 cm`) | `≤ 0.082 MX px` (`≤ 13.2 cm`) | — |
 | **Shadow Height Probe (`p50` / `p90`)** | — | **`3.8 m` / `8.6 m`** (Bhubaneswar) | **`1.4 m` / `1.4 m`** (Kurnool PV rows, `n=20,112`) |
-| **`ACC_REP.txt` Caveat** | Preserved `56 m` RPC fix | `1.29 m` / `1.28 m` (MX) | **`0.99 mm` / `0.17 mm`** *(internal MSM self-fit, NOT external CE90)* |
+| **`ACC_REP.txt` Caveat** | `DEMCorrection=False` (unrectified) | `1.29 m` / `1.28 m` (MX) | **`0.99 mm` / `0.17 mm`** *(internal MSM self-fit, NOT external CE90)* |
 
 - **`C3-MX` Rayleigh TOA DOS haze floors (`p0.1`, published Thuillier `ESUN`):** `B1=0.0111 > B2=0.0086 > B3=0.0059` (monotonic Blue → Green → Red scattering drop; `B4=0.0092`).
 - **Kurnool PV row locator:** Automatic FFT + low-NDVI scanner locked directly onto utility solar tables at `[r=7054, c=4749]`, returning `1.39 m` (`p50=p90`) row height at `SunEl=37.67°`.
@@ -81,14 +81,11 @@ On the actual `512×512` PV-panel row crop (`outputs/reports/phase_b_pansharpen_
 
 ![Kurnool Solar Park QNR vs Blind IQA](outputs/figures/v3_06_kurnool_solar_biqa.png)
 
-### Preserved Downstream `Cartosat-3` Water Audit (`ONNX FP32`)
-- **RPC Shift Fix (`DEMCorrection=False`, ~`56 m`):** `AP@50 0.1058 → 0.3834` across **`281` basins** (`73.41%` utilization), `YOLOv8n ONNX FP32` `53.51 ms` CPU ([`polish_stats.json`](outputs/reports/polish_stats.json), [`onnx_benchmark.json`](outputs/reports/onnx_benchmark.json)).
-
 ---
 
 ## Quickstart & Repo Map
 ```bash
-pytest -q                                  # 25/25 offline CPU tests (no raw .tif required)
+pytest -q                                  # 14/14 offline CPU tests (no raw .tif required)
 python3 scripts/run_phase_a_forensics.py   # Phase A forensics + 4 figures + 3 COG crops
 python3 scripts/run_phase_b_fusion.py      # Phase B fusion + C2E->C3 + Kurnool + ONNX
 ```
