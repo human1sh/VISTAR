@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vistar"
-version = "2.2.0"
-description = "Sovereign ISRO Multi-Sensor EO, Wavelength-Dynamic DOFA GeoFM + LoRA, and Cartosat-3 Geometric QA"
+version = "3.0.0"
+description = "VHR Imaging Sensor Testing, Alignment & Reconstruction — ISRO Cartosat-2E/3 Forensics & Unrolled Bayesian Pansharpening"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
@@ -15,20 +15,18 @@ authors = [
 keywords = [
     "earth-observation",
     "remote-sensing",
-    "geospatial-foundation-model",
-    "dofa",
-    "lora",
-    "liss-3",
-    "liss-4",
-    "eos-04",
     "cartosat-3",
+    "cartosat-2e",
     "isro",
-    "computer-vision",
-    "yolov8",
+    "pansharpening",
+    "mtf",
+    "destriping",
+    "radiometric-calibration",
+    "inverse-problems",
+    "unrolled-optimization",
+    "blind-iqa",
+    "qnr",
     "onnx",
-    "ndwi",
-    "lulc",
-    "water-audit",
 ]
 
 [tool.pytest.ini_options]

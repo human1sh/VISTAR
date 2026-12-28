@@ -53,11 +53,9 @@ Thumbs.db
 *.log
 
 # Local planning & workflow notes
-
 HANDOFF.md
-
 SPEC*.md
-
 Story.md
-
 AUDIT_NOTES.md
+legacy_bhoomi_archive/
+outputs/cogs/

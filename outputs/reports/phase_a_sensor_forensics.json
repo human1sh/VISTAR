@@ -1,0 +1,506 @@
+{
+  "project": "VISTAR v3.0 \u2014 Phase A Sensor & Data Forensics",
+  "esun_note": "Cartosat-2E headers omit ESUN; published Thuillier/ISRO VNIR reference values (PAN=1480.0, MX=[1930.0, 1850.0, 1550.0, 1080.0] W m^-2 um^-1) are used for TOA reflectance.",
+  "scenes": {
+    "c3_pan": {
+      "meta_summary": {
+        "ProductID": "204840431",
+        "DateOfPass": "30-Oct-2020",
+        "TDIStageSelection": "132",
+        "IntegrationTime": "0.000039969",
+        "MTFCompensation": "True",
+        "DEMCorrection": "False",
+        "DEMSource": "None",
+        "TiltAngle": "-5.87644",
+        "SunElevationAtCenter": "47.31954",
+        "SunAzimuthAtCenter": "136.64320",
+        "Lmax": "19.50",
+        "B1SolarRadiance": "151.510"
+      },
+      "overview_trap_audit": {
+        "overviews": [
+          2
+        ],
+        "checked_factors": {
+          "2": {
+            "overview_idx": 0,
+            "nonzero_frac": 0.0,
+            "mean_dn": 0.0,
+            "max_dn": 0
+          }
+        },
+        "level0_center_nonzero_frac": 1.0,
+        "level0_center_mean_dn": 497.4406280517578
+      },
+      "window_read": [
+        36605,
+        35196,
+        2048,
+        2048
+      ],
+      "dynamic_range": {
+        "bit_depth": 11,
+        "q_max": 2047.0,
+        "n_valid": 4194304,
+        "zero_frac": 0.0,
+        "sat_frac": 0.0,
+        "min_dn": 293.0,
+        "mean_dn": 469.76336669921875,
+        "std_dn": 57.59599304199219,
+        "p01": 337.0,
+        "p50": 482.0,
+        "p99": 579.0,
+        "max_dn": 918.0,
+        "dynamic_range_ratio": 1.718100890207715,
+        "effective_bits": 9.129283016944967
+      },
+      "ptc": {
+        "sigma_r2_dn2": 0.0,
+        "raw_intercept_dn2": -62.48131951635043,
+        "read_noise_dn": 0.0,
+        "gain_dn_per_e_proxy": 0.19985619334041851,
+        "raw_slope": 0.19985619334041851,
+        "r2": 0.8204833522028381,
+        "n_patches_total": 5197,
+        "n_patches_used": 12
+      },
+      "mtf": {
+        "n_edges": 16,
+        "mtf_at_nyquist_med": 0.17023397150112174,
+        "mtf_at_nyquist_iqr": [
+          0.08797067384299534,
+          0.2966603721213442
+        ],
+        "mtf50_med": 0.109375,
+        "sigma_psf_px_med": 1.731892339274884,
+        "overshoot_pct_med": 17.456628199264934,
+        "overshoot_pct_p90": 73.73901274812272
+      },
+      "striping_pre": {
+        "striping_ratio": 0.9001525895420446,
+        "col_hp_std": 0.9622316866839593,
+        "row_hp_std": 1.0689650819907075,
+        "col_fft_peak_to_med": 30.011762077521848,
+        "global_mean": 469.7633697986603
+      },
+      "destripe_stats": {
+        "mode": "isotropic_wiener",
+        "pre_striping_ratio": 0.9001525895420446,
+        "post_striping_ratio": 0.8453964725257077,
+        "pre_col_hp_std": 0.9622316866839593,
+        "post_col_hp_std": 0.9037013916307143,
+        "mean_drift_pct": 1.2100436627311108e-14
+      },
+      "radiometry": {
+        "alpha_rad_per_dn": 0.009526135808500244,
+        "beta_toa_per_rad": 0.0028457565245271154,
+        "toa_dos_floor_p01": 0.008864663541316986
+      }
+    },
+    "c3_mx": {
+      "meta_summary": {
+        "ProductID": "204840441",
+        "DateOfPass": "30-Oct-2020",
+        "TDIStageSelection": "45",
+        "DEMCorrection": "False",
+        "TiltAngle": "-5.87575",
+        "SunElevationAtCenter": "47.32590",
+        "SunAzimuthAtCenter": "136.63418",
+        "B1Lmax": "51.300",
+        "B2Lmax": "30.200",
+        "B3Lmax": "36.700",
+        "B4Lmax": "46.200"
+      },
+      "toa_rayleigh_dos_floor_p01": {
+        "B1": 0.011100773699581623,
+        "B2": 0.008563918992877007,
+        "B3": 0.0058940923772752285,
+        "B4": 0.009240695275366306
+      },
+      "dynamic_range": {
+        "B1": {
+          "bit_depth": 11,
+          "q_max": 2047.0,
+          "n_valid": 1048576,
+          "zero_frac": 0.0,
+          "sat_frac": 0.0,
+          "min_dn": 180.0,
+          "mean_dn": 230.79649353027344,
+          "std_dn": 13.917247772216797,
+          "p01": 212.0,
+          "p50": 227.0,
+          "p99": 284.0,
+          "max_dn": 555.0,
+          "dynamic_range_ratio": 1.3396226415094339,
+          "effective_bits": 8.219168520462162
+        },
+        "B2": {
+          "bit_depth": 11,
+          "q_max": 2047.0,
+          "n_valid": 1048576,
+          "zero_frac": 0.0,
+          "sat_frac": 0.0,
+          "min_dn": 212.0,
+          "mean_dn": 312.663330078125,
+          "std_dn": 30.669170379638672,
+          "p01": 269.0,
+          "p50": 304.0,
+          "p99": 422.0,
+          "max_dn": 940.0,
+          "dynamic_range_ratio": 1.5687732342007434,
+          "effective_bits": 9.071462362556623
+        },
+        "B3": {
+          "bit_depth": 11,
+          "q_max": 2047.0,
+          "n_valid": 1048576,
+          "zero_frac": 0.0,
+          "sat_frac": 0.0,
+          "min_dn": 15.0,
+          "mean_dn": 165.92086791992188,
+          "std_dn": 32.89710998535156,
+          "p01": 132.0,
+          "p50": 154.0,
+          "p99": 292.0,
+          "max_dn": 851.0,
+          "dynamic_range_ratio": 2.212121212121212,
+          "effective_bits": 9.139551352398794
+        },
+        "B4": {
+          "bit_depth": 11,
+          "q_max": 2047.0,
+          "n_valid": 1048576,
+          "zero_frac": 0.0,
+          "sat_frac": 0.0,
+          "min_dn": 80.0,
+          "mean_dn": 237.08346557617188,
+          "std_dn": 54.44485855102539,
+          "p01": 110.0,
+          "p50": 255.0,
+          "p99": 340.0,
+          "max_dn": 481.0,
+          "dynamic_range_ratio": 3.090909090909091,
+          "effective_bits": 8.507794640198696
+        }
+      },
+      "ce90_summary": {
+        "osm_exists": true,
+        "preserved_dataset_audit_keys": [
+          "satellite",
+          "sensor",
+          "date_of_pass",
+          "scene_center_lat",
+          "scene_center_lon",
+          "sun_elevation_deg",
+          "sun_azimuth_deg",
+          "crs",
+          "dimensions_px",
+          "gsd_m"
+        ],
+        "osm_element_count": 722,
+        "preserved_c3_rpc_fix_m": 56.0,
+        "ce90_note": "Preserved Cartosat-3 unrectified DEMCorrection=False RPC shift (~56 m) verified in Phase-1 Water Audit (AP@50 0.1058 -> 0.3834). External surveyed GCPs are absent, so ACC_REP values are reported separately from internal self-fit residuals."
+      }
+    },
+    "c2e_pan": {
+      "meta_summary": {
+        "ProductID": "205132211",
+        "DateOfPass": "16-May-2020",
+        "TDIStageSelection": "24",
+        "OnBoardNUC": "False",
+        "GroundNUC": "True",
+        "CCDTemp": "18.0",
+        "DEMCorrection": "True",
+        "DEMSource": "CDEM10",
+        "TiltAngle": "-8.87488",
+        "SunElevationAtCenter": "57.78886",
+        "SunAzimuthAtCenter": "86.00467",
+        "Lmax": "25.88"
+      },
+      "window_read": [
+        9142,
+        9221,
+        2048,
+        2048
+      ],
+      "dynamic_range": {
+        "bit_depth": 11,
+        "q_max": 2047.0,
+        "n_valid": 4194304,
+        "zero_frac": 0.0,
+        "sat_frac": 2.384185791015625e-07,
+        "min_dn": 216.0,
+        "mean_dn": 463.28594970703125,
+        "std_dn": 71.7423095703125,
+        "p01": 310.0,
+        "p50": 461.0,
+        "p99": 697.0,
+        "max_dn": 2047.0,
+        "dynamic_range_ratio": 2.2483870967741937,
+        "effective_bits": 9.965784284662087
+      },
+      "ptc": {
+        "sigma_r2_dn2": 179.44114667753723,
+        "raw_intercept_dn2": 179.44114667753723,
+        "read_noise_dn": 13.39556444042345,
+        "gain_dn_per_e_proxy": 0.0,
+        "raw_slope": -0.22564784561081377,
+        "r2": 0.32662556074752647,
+        "n_patches_total": 4915,
+        "n_patches_used": 12
+      },
+      "mtf": {
+        "n_edges": 14,
+        "mtf_at_nyquist_med": 0.37472641316916033,
+        "mtf_at_nyquist_iqr": [
+          0.22747073836924234,
+          0.623214959473481
+        ],
+        "mtf50_med": 0.11328125,
+        "sigma_psf_px_med": 1.7778770249506164,
+        "overshoot_pct_med": 54.851896247261436,
+        "overshoot_pct_p90": 86.72069441571624
+      },
+      "destripe_stats": {
+        "mode": "isotropic_wiener",
+        "pre_striping_ratio": 1.526902536329913,
+        "post_striping_ratio": 1.114472249568755,
+        "pre_col_hp_std": 2.205610985928773,
+        "post_col_hp_std": 1.6098485369566709,
+        "mean_drift_pct": 1.226961781269094e-14
+      },
+      "shadow_height_probe": {
+        "n_runs": 2074,
+        "shadow_az_deg": 266.00467000000003,
+        "shadow_threshold": 318.4739807128906,
+        "p50_shadow_m": 2.4,
+        "p90_shadow_m": 5.3999999999999995,
+        "p50_height_m": 3.8094925147485776,
+        "p90_height_m": 8.5713581581843
+      }
+    },
+    "c2e_mx": {
+      "meta_summary": {
+        "ProductID": "205132611",
+        "DateOfPass": "16-May-2020",
+        "TDIStageSelection": "15",
+        "OnBoardNUC": "False",
+        "GroundNUC": "True",
+        "DEMSource": "ASTER30",
+        "ProcessingLevel": "ORTHORECTIFIED",
+        "TiltAngle": "-8.87488",
+        "SunElevationAtCenter": "57.79374",
+        "SunAzimuthAtCenter": "86.04287",
+        "B1Lmax": "64.717",
+        "B2Lmax": "40.499",
+        "B3Lmax": "39.251",
+        "B4Lmax": "38.187"
+      },
+      "acc_rep": {
+        "across_track_m": 1.29482135177,
+        "along_track_m": 1.2811678648
+      }
+    },
+    "c2e_merged": {
+      "meta_summary": {
+        "ProductID": "247677522",
+        "DateOfPass": "06-Jan-2022",
+        "TDIStageSelection": "15",
+        "GeoAccuracyLevel": "IMPROVED_MSM_REF",
+        "MSMAttitudeUsed": "True",
+        "DEMSource": "SRTM90",
+        "MeanElevation": "328",
+        "TiltAngle": "3.21950",
+        "SunElevationAtCenter": "37.67014",
+        "SunAzimuthAtCenter": "136.04000",
+        "B1Lmax": "64.990",
+        "B2Lmax": "40.724",
+        "B3Lmax": "39.472",
+        "B4Lmax": "38.404"
+      },
+      "solar_window_rc": [
+        7054,
+        4749,
+        1024,
+        1024
+      ],
+      "acc_rep": {
+        "across_track_m": 0.000991557422094,
+        "along_track_m": 0.00016722246073200002
+      },
+      "acc_rep_caveat": "Reported ACC_REP (0.99 mm across / 0.17 mm along) is an internal MSM self-fit residual, NOT external surveyed ground CE90.",
+      "dynamic_range_b3": {
+        "bit_depth": 11,
+        "q_max": 2047.0,
+        "n_valid": 1048576,
+        "zero_frac": 0.0,
+        "sat_frac": 0.0,
+        "min_dn": 63.0,
+        "mean_dn": 151.86700439453125,
+        "std_dn": 33.40568542480469,
+        "p01": 86.0,
+        "p50": 160.0,
+        "p99": 221.0,
+        "max_dn": 584.0,
+        "dynamic_range_ratio": 2.5697674418604652,
+        "effective_bits": 8.59245703726808
+      },
+      "ptc_b3": {
+        "sigma_r2_dn2": 1487.8132547607015,
+        "raw_intercept_dn2": 1487.8132547607015,
+        "read_noise_dn": 38.57218239561642,
+        "gain_dn_per_e_proxy": 0.0,
+        "raw_slope": -7.975107040753429,
+        "r2": 0.5827295993977191,
+        "n_patches_total": 1233,
+        "n_patches_used": 12
+      },
+      "mtf_b3": {
+        "n_edges": 6,
+        "mtf_at_nyquist_med": 0.33704975552528366,
+        "mtf_at_nyquist_iqr": [
+          0.20832514987234693,
+          0.5386393943565508
+        ],
+        "mtf50_med": 0.18359375,
+        "sigma_psf_px_med": 1.0698497319608387,
+        "overshoot_pct_med": 30.81112929623567,
+        "overshoot_pct_p90": 83.17786561264822
+      },
+      "striping_b3": {
+        "striping_ratio": 0.11288027694962592,
+        "col_hp_std": 2.6297829997782483,
+        "row_hp_std": 23.297099111050358,
+        "col_fft_peak_to_med": 48.865436406838406,
+        "global_mean": 151.86701202392578
+      },
+      "shadow_height_probe": {
+        "n_runs": 20112,
+        "shadow_az_deg": 316.03999999999996,
+        "shadow_threshold": 100.0,
+        "p50_shadow_m": 1.7999999999999998,
+        "p90_shadow_m": 1.7999999999999998,
+        "p50_height_m": 1.3897002522361432,
+        "p90_height_m": 1.3897002522361432
+      }
+    }
+  },
+  "boresight_si26166": {
+    "c3_vizianagaram": {
+      "scale_ratio_y": 3.9287109375,
+      "scale_ratio_x": 3.9287109375,
+      "quadrants": {
+        "NW": {
+          "dy_mx_px": -1.2331624131910102,
+          "dx_mx_px": -1.301452364989912,
+          "mag_mx_px": 1.7928936933474082,
+          "peak": 0.2361058001452633
+        },
+        "NE": {
+          "dy_mx_px": -1.1296606102453692,
+          "dx_mx_px": -1.7934061247870097,
+          "mag_mx_px": 2.1195373605491126,
+          "peak": 0.18533941341417107
+        },
+        "SW": {
+          "dy_mx_px": -1.175146239100891,
+          "dx_mx_px": -1.0909979933636458,
+          "mag_mx_px": 1.6035103070440397,
+          "peak": 0.16523376341647805
+        },
+        "SE": {
+          "dy_mx_px": -1.1854558303138496,
+          "dx_mx_px": -2.1748268576630783,
+          "mag_mx_px": 2.476929023294321,
+          "peak": 0.1390834125376122
+        }
+      },
+      "mean_pan_mx_shift_px": 1.9982175960587205,
+      "max_pan_mx_shift_px": 2.476929023294321,
+      "band_to_band": {
+        "B1_vs_B3": {
+          "dy_mx_px": 0.008069352473847477,
+          "dx_mx_px": 0.015762330509911857,
+          "mag_mx_px": 0.017707781127258338,
+          "peak": 0.46784712687482766
+        },
+        "B2_vs_B3": {
+          "dy_mx_px": -0.024687752876380215,
+          "dx_mx_px": -0.03525730250743071,
+          "mag_mx_px": 0.04304140474224441,
+          "peak": 0.6050829880596447
+        },
+        "B3_vs_B3": {
+          "dy_mx_px": 2.95018706105585e-22,
+          "dx_mx_px": -3.0023336916579963e-21,
+          "mag_mx_px": 3.0167936013285605e-21,
+          "peak": 1.0
+        },
+        "B4_vs_B3": {
+          "dy_mx_px": 0.04453730357195294,
+          "dx_mx_px": 0.022596647947246952,
+          "mag_mx_px": 0.049941765166162395,
+          "peak": 0.15256836338138585
+        }
+      }
+    },
+    "c2e_bhubaneswar": {
+      "scale_ratio_y": 2.6669921875,
+      "scale_ratio_x": 2.6669921875,
+      "quadrants": {
+        "NW": {
+          "dy_mx_px": 0.10138489707440063,
+          "dx_mx_px": 0.06844530641372641,
+          "mag_mx_px": 0.12232602881176069,
+          "peak": 0.28706529235962164
+        },
+        "NE": {
+          "dy_mx_px": -0.036752146658779745,
+          "dx_mx_px": 0.09431310756928077,
+          "mag_mx_px": 0.1012209590124653,
+          "peak": 0.3443559542804328
+        },
+        "SW": {
+          "dy_mx_px": 0.13855267541764132,
+          "dx_mx_px": 0.05965123840057041,
+          "mag_mx_px": 0.15084798344064118,
+          "peak": 0.3097946085563892
+        },
+        "SE": {
+          "dy_mx_px": -0.05217215943155419,
+          "dx_mx_px": -0.034774992145355496,
+          "mag_mx_px": 0.06269955580752583,
+          "peak": 0.23086152781371078
+        }
+      },
+      "mean_pan_mx_shift_px": 0.10927363176809826,
+      "max_pan_mx_shift_px": 0.15084798344064118,
+      "band_to_band": {
+        "B1_vs_B3": {
+          "dy_mx_px": -0.020359413645472405,
+          "dx_mx_px": 0.0795945994762964,
+          "mag_mx_px": 0.08215720290868896,
+          "peak": 0.5593096520737602
+        },
+        "B2_vs_B3": {
+          "dy_mx_px": -0.01713484583066607,
+          "dx_mx_px": 0.07502756169763215,
+          "mag_mx_px": 0.07695932663383102,
+          "peak": 0.668030179794494
+        },
+        "B3_vs_B3": {
+          "dy_mx_px": -1.5887899373938792e-20,
+          "dx_mx_px": -5.2056440108102135e-21,
+          "mag_mx_px": 1.671897353558791e-20,
+          "peak": 1.0
+        },
+        "B4_vs_B3": {
+          "dy_mx_px": -0.010724985456556277,
+          "dx_mx_px": -0.06208382815444779,
+          "mag_mx_px": 0.06300338904657707,
+          "peak": 0.13987078308632236
+        }
+      }
+    }
+  }
+}
