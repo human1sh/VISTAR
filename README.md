@@ -7,12 +7,10 @@ Single-purpose **Sensor-Physics + AI/ML** pipeline built strictly on **3 real IS
 
 *(Legacy v2.x `BHOOMI`/GeoFM files live in `../C2_BHOOMI/`; legacy v1.x pond-audit files live in `../C1_VISTAR_v1_pond_archive/`; raw `.tif` data is gitignored.)*
 
-## ISRO Hackathon & Domain Framing
-- **`BAH 2025 PS12` core:** Optical MTF/noise degradation modeling, sub-pixel fusion, and blind evaluation *(honest note: `PAN+MX` pansharpening rather than dual-LR MISR)*.
-- **`SIH 2023 BIQA`:** Physics-based Blind IQA (step-edge ringing/halo + MTF-downsampled spectral consistency) paired against `QNR`.
-- **`SIH26166`:** Non-integer scale- & off-nadir-invariant `PAN↔MX` boresight (`2.67:1 ↔ 3.93:1`).
-- **`SIH26175` / `SIH1739`:** First-principles single-view shadow-length & tilt-parallax height probe ($h = L \tan\theta_{\text{el}}$, $\Delta x = \Delta h \tan|\theta_{\text{tilt}}|$).
-- **`SIH1738`:** Pyramid-clean `COG` demo crop writer bypassing `C3-PAN`'s corrupt all-zero overview `[2]`.
+## Optical Payload Calibration & Fusion Scope
+- **Radiometric & MTF Forensics:** Real on-orbit sensor degradation modeling (flatness-gated `PTC`, slanted-edge `MTF@Nyquist`, step-edge ringing, isotropic Wiener `TDI` destriping) and pyramid-clean `COG` delivery bypassing `C3-PAN`'s corrupt all-zero overview `[2]`.
+- **Sub-Pixel Geometric Alignment & Height Probes:** Non-integer scale- & off-nadir-invariant `PAN↔MX` boresight (`2.67:1 ↔ 3.93:1`) plus first-principles single-view shadow-length & tilt-parallax height estimation ($h = L \tan\theta_{\text{el}}$, $\Delta x = \Delta h \tan|\theta_{\text{tilt}}|$).
+- **Inverse Reconstruction & Blind Quality Auditing:** Physics-conditioned 2-step unrolled Bayesian PGD pansharpening (`PAN+MX`) paired with physics-based Blind IQA (step-edge ringing/halo + MTF-downsampled spectral consistency) benchmarked directly against `QNR`.
 
 ---
 
@@ -74,7 +72,7 @@ Compact **2-step unrolled inverse-variance PGD solver** ([`src/fusion/neural.py`
 
 ![Fusion Comparison & Zero-Shot Ablation](outputs/figures/v3_05_fusion_comparison_and_ablation.png)
 
-### Kurnool Solar Park — `NRSC C2E-MERGED` vs. `MTF-GLP` (`QNR` + `SIH 2023 BIQA`)
+### Kurnool Solar Park — `NRSC C2E-MERGED` vs. `MTF-GLP` (`QNR` + Blind IQA)
 On the actual `512×512` PV-panel row crop (`outputs/reports/phase_b_pansharpen_eval.json`):
 - **Textbook `QNR`:** NRSC `C2E-MERGED` scores **`0.956`** vs. `MTF-GLP` `0.850` (`Gram-Schmidt` `0.913`).
 - **Blind IQA ringing/halo (`p90`):** NRSC `14.81%` vs. `MTF-GLP` `15.39%` (raw panel edge gradient `p90`: `NRSC=197.8`, `MTF-GLP=218.8`, `LR bicubic=83.3`). *(On an earlier farmland/tree center crop, `QNR` favored NRSC `0.773` vs `0.748` while Blind IQA flagged higher halos `12.43%` vs `11.57%` — confirming ringing sensitivity is scene-dependent.)*
